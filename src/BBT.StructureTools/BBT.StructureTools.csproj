@@ -2,8 +2,8 @@
 
   <PropertyGroup>
     <AssemblyTitle>BBT.StructureTools</AssemblyTitle>
-    <DocumentationFile>bin\$(Configuration)\BBT.StructureTools.xml</DocumentationFile>
     <DebugSymbols>true</DebugSymbols>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
   </PropertyGroup>
 
   <PropertyGroup>
