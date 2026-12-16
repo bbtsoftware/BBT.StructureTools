@@ -26,7 +26,6 @@ public class CopierIntegrationTests
         this.testCandidate = kernel.Get<ICopy<IParentTestClass>>();
     }
 
-
     /// <summary>
     /// Tests ICopy.Copy.
     /// </summary>
@@ -159,7 +158,6 @@ public class CopierIntegrationTests
             childhild.ParentReference.ShouldBeSameAs(testClassParentCopy);
         }
     }
-
 
     /// <summary>
     /// An interface, defining a test class to be used as child in the tests above.

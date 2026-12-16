@@ -30,8 +30,6 @@ public class CopyOperationPostProcessingWithoutUsingParamsIntTest
         this.copy = container.Get<ICopy<ITestClass>>();
     }
 
-
-
     /// <summary>
     /// Tests for the execution of a single post processing which was registered via
     /// Copy Registrations.
@@ -50,8 +48,6 @@ public class CopyOperationPostProcessingWithoutUsingParamsIntTest
         testClassCopy.TestValue.ShouldBe(234);
         testClassCopy.TestValue2.ShouldBe(0);
     }
-
-
 
     /// <summary>
     /// Interface for a test class.

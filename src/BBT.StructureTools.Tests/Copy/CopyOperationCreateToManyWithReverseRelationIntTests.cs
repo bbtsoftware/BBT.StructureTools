@@ -24,7 +24,6 @@ public class CopyOperationCreateToManyWithReverseRelationIntTests
         this.testCandidate = kernel.Get<ICopy<IParentTestClass>>();
     }
 
-
     /// <summary>
     /// Tests ICopy.Copy.
     /// </summary>
@@ -117,7 +116,6 @@ public class CopyOperationCreateToManyWithReverseRelationIntTests
         testClassParentCopy.Children.ShouldNotBeSameAs(testClassParentOriginal.Children);
         testClassParentCopy.Children.ShouldNotBeNull();
     }
-
 
     /// <summary>
     /// An interface, defining a test class to be used as child in the tests above.

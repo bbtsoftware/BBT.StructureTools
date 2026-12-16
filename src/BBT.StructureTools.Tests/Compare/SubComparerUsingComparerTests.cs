@@ -27,7 +27,6 @@ public class SubComparerUsingComparerTests
         this.testCandidate = kernel.Get<IComparer<TestClassChild, ITestCompareIntention>>();
     }
 
-
     /// <summary>
     /// Tests equals.
     /// </summary>
@@ -168,7 +167,6 @@ public class SubComparerUsingComparerTests
         // Assert
         result.ShouldBeTrue();
     }
-
 
     private class TestClassParent
     {

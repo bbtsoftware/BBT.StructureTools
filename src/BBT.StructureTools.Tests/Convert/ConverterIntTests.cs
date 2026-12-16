@@ -32,8 +32,6 @@ public class ConverterIntTests
         container = TestIocContainer.Initialize();
     }
 
-
-
     /// <summary>
     /// Tests the convert from root to leaf into target structure.
     /// </summary>
@@ -480,8 +478,6 @@ public class ConverterIntTests
         }
     }
 
-
-
     private static void AssertRoot(SourceRoot sourceRoot, TargetRoot targetRoot)
     {
         targetRoot.OriginRoot.ShouldBe(sourceRoot);
@@ -566,8 +562,6 @@ public class ConverterIntTests
     {
         targetHistLeaf.OriginTreeHistLeafId.ShouldBe(sourceHistLeaf.TreeHistLeafId);
     }
-
-
 
     private static SourceRoot CreateSourceRoot()
     {
@@ -687,8 +681,6 @@ public class ConverterIntTests
 
         return sourceLeafMasterData;
     }
-
-
 
     private static IConvert<TSource, TTarget, IForTest> GetConverter<TSource, TTarget>()
         where TSource : class

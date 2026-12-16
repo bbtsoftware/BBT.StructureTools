@@ -24,7 +24,6 @@ public class ComparerWithObjectsAndValueAttributesTests
         this.testCandidate = kernel.Get<IComparer<TestClass, ITestCompareIntention>>();
     }
 
-
     [Fact]
     public void Equals_WhenSameInstance_MustReturnTrue()
     {

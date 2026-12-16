@@ -23,7 +23,6 @@ public class CopyOperationCreateToOneWithReverseRelationIntTests
         this.testCandidate = kernel.Get<ICopy<IParentTestClass>>();
     }
 
-
     /// <summary>
     /// Tests ICopy.Copy.
     /// </summary>
@@ -81,7 +80,6 @@ public class CopyOperationCreateToOneWithReverseRelationIntTests
         // Check if the Child of the copied class is null
         testClassParentCopy.Child.ShouldBeNull();
     }
-
 
     /// <summary>
     /// An interface, defining a test class to be used as child in the tests above.

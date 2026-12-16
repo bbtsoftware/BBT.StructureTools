@@ -29,7 +29,6 @@ public class CopyOperationCreateToManyFromGenericStrategyIntTests
         this.testCandidate = kernel.Get<ICopy<IParentTestClass>>();
     }
 
-
     /// <summary>
     /// Tests whether the strategy is actually being used during copy.
     /// </summary>
@@ -116,7 +115,6 @@ public class CopyOperationCreateToManyFromGenericStrategyIntTests
         testClassParentCopy.Children.ShouldNotBeSameAs(testClassParentOriginal.Children);
         testClassParentCopy.Children.ShouldNotBeNull();
     }
-
 
     /// <summary>
     /// An interface, defining a test class to be used as child in the tests above.

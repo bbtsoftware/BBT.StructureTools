@@ -24,7 +24,6 @@ public class ToManyComparerTests
         this.comparer = kernel.Get<IComparer<TestClass, ITestCompareIntention>>();
     }
 
-
     /// <summary>
     /// Tests the compare infrastructure.
     /// </summary>
@@ -236,7 +235,6 @@ public class ToManyComparerTests
         // Assert
         result.ShouldBeFalse();
     }
-
 
     private class TestClass
     {

@@ -23,8 +23,6 @@ public sealed class CopyOperationPostProcessingUsingParamsIntTests
         this.testCandidate = kernel.Get<ICopy<ITestClass>>();
     }
 
-
-
     /// <summary>
     /// Tests for the execution of a single post processing which was registered via
     /// Copy Registrations.
@@ -43,8 +41,6 @@ public sealed class CopyOperationPostProcessingUsingParamsIntTests
         testClassCopy.TestValue.ShouldBe(234);
         testClassCopy.TestValue2.ShouldBe(4321);
     }
-
-
 
     /// <summary>
     /// Interface for a test class.

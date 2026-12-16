@@ -28,7 +28,6 @@ public class ComparerWithObjectAttributeWithDistinguishedComparerIntTests
         this.testCandidate = kernel.Get<IComparer<TestClass, ITestCompareIntention>>();
     }
 
-
     /// <summary>
     /// Tests IComparer.Equals.
     /// </summary>
@@ -167,7 +166,6 @@ public class ComparerWithObjectAttributeWithDistinguishedComparerIntTests
         // Assert
         result.ShouldBeTrue();
     }
-
 
     private class TestClass
     {
