@@ -15,7 +15,6 @@ using Xunit;
 /// </summary>
 public class ComparerWithObjectAttributeTests
 {
-    #region Members, Setup
     private readonly IComparer<TestClass, ITestCompareIntention> testCandidate;
 
     public ComparerWithObjectAttributeTests()
@@ -27,7 +26,6 @@ public class ComparerWithObjectAttributeTests
         this.testCandidate = kernel.Get<IComparer<TestClass, ITestCompareIntention>>();
     }
 
-    #endregion
 
     [Fact]
     public void Equals_WhenSameInstance_MustReturnTrue()
@@ -130,7 +128,6 @@ public class ComparerWithObjectAttributeTests
         result.ShouldBeTrue();
     }
 
-    #region private test classes and test class helpers
     private class TestClass
     {
         public TestAttribute TestAttribute1 { get; set; }
@@ -151,5 +148,4 @@ public class ComparerWithObjectAttributeTests
             registrations.RegisterAttribute(x => x.TestAttribute1);
         }
     }
-    #endregion
 }

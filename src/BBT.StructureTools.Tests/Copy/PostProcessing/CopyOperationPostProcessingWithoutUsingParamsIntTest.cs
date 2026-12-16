@@ -11,7 +11,6 @@ using Xunit;
 
 public class CopyOperationPostProcessingWithoutUsingParamsIntTest
 {
-    #region setup and members
 
     private readonly ICopy<ITestClass> testCandidate;
 
@@ -24,9 +23,7 @@ public class CopyOperationPostProcessingWithoutUsingParamsIntTest
         this.testCandidate = kernel.Get<ICopy<ITestClass>>();
     }
 
-    #endregion
 
-    #region Tests
 
     /// <summary>
     /// Tests for the execution of a single post processing which was registered via
@@ -47,9 +44,7 @@ public class CopyOperationPostProcessingWithoutUsingParamsIntTest
         testClassCopy.TestValue2.ShouldBe(0);
     }
 
-    #endregion
 
-    #region Testdata
 
     /// <summary>
     /// Interface for a test class.
@@ -92,5 +87,4 @@ public class CopyOperationPostProcessingWithoutUsingParamsIntTest
                 new GenericCopyPostProcessing<ITestClass>((source, target) => target.TestValue = 234));
         }
     }
-    #endregion
 }

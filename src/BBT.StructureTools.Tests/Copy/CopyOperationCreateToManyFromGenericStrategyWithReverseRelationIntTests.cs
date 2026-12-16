@@ -14,7 +14,6 @@ using Xunit;
 
 public class CopyOperationCreateToManyFromGenericStrategyWithReverseRelationIntTests
 {
-    #region setup
 
     private readonly ICopy<IParentTestClass> testCandidate;
 
@@ -30,7 +29,6 @@ public class CopyOperationCreateToManyFromGenericStrategyWithReverseRelationIntT
         this.testCandidate = kernel.Get<ICopy<IParentTestClass>>();
     }
 
-    #endregion
 
     /// <summary>
     /// Tests whether the strategy is actually being used during copy.
@@ -125,7 +123,6 @@ public class CopyOperationCreateToManyFromGenericStrategyWithReverseRelationIntT
         testClassParentCopy.ShouldNotBeNull();
     }
 
-    #region test data
 
     /// <summary>
     /// An interface, defining a test class to be used as child in the tests above.
@@ -268,5 +265,4 @@ public class CopyOperationCreateToManyFromGenericStrategyWithReverseRelationIntT
             return new TestStrategy();
         }
     }
-    #endregion
 }

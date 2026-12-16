@@ -25,7 +25,6 @@ using Xunit;
 /// </summary>
 public class ConverterIntTests
 {
-    #region Setup
     private static IKernel container;
 
     public ConverterIntTests()
@@ -33,9 +32,7 @@ public class ConverterIntTests
         container = TestIocContainer.Initialize();
     }
 
-    #endregion
 
-    #region Convert
 
     /// <summary>
     /// Tests the convert from root to leaf into target structure.
@@ -483,9 +480,7 @@ public class ConverterIntTests
         }
     }
 
-    #endregion
 
-    #region Asserts
 
     private static void AssertRoot(SourceRoot sourceRoot, TargetRoot targetRoot)
     {
@@ -572,9 +567,7 @@ public class ConverterIntTests
         targetHistLeaf.OriginTreeHistLeafId.ShouldBe(sourceHistLeaf.TreeHistLeafId);
     }
 
-    #endregion
 
-    #region Create test data
 
     private static SourceRoot CreateSourceRoot()
     {
@@ -695,9 +688,7 @@ public class ConverterIntTests
         return sourceLeafMasterData;
     }
 
-    #endregion
 
-    #region Do registrations
 
     private static IConvert<TSource, TTarget, IForTest> GetConverter<TSource, TTarget>()
         where TSource : class
@@ -741,5 +732,4 @@ public class ConverterIntTests
         container.Bind<ICopyRegistrations<BaseData>>().To<BaseDataCopyRegistrations>();
     }
 
-    #endregion
 }

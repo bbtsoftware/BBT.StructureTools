@@ -13,7 +13,6 @@ using Xunit;
 
 public class ComparerWithObjectAttributeWithDistinguishedComparerIntTests
 {
-    #region Members, Setup
 
     private static IComparer<TestAttribute, ITestCompareIntention> distinguishedComparer;
     private readonly IComparer<TestClass, ITestCompareIntention> testCandidate;
@@ -29,7 +28,6 @@ public class ComparerWithObjectAttributeWithDistinguishedComparerIntTests
         this.testCandidate = kernel.Get<IComparer<TestClass, ITestCompareIntention>>();
     }
 
-    #endregion
 
     /// <summary>
     /// Tests IComparer.Equals.
@@ -170,7 +168,6 @@ public class ComparerWithObjectAttributeWithDistinguishedComparerIntTests
         result.ShouldBeTrue();
     }
 
-    #region private test classes and test class helpers
 
     private class TestClass
     {
@@ -206,5 +203,4 @@ public class ComparerWithObjectAttributeWithDistinguishedComparerIntTests
         }
     }
 
-    #endregion
 }

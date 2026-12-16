@@ -12,7 +12,6 @@ using Xunit;
 
 public class ToManyComparerTests
 {
-    #region Members, Setup
     private readonly IComparer<TestClass, ITestCompareIntention> comparer;
 
     public ToManyComparerTests()
@@ -25,7 +24,6 @@ public class ToManyComparerTests
         this.comparer = kernel.Get<IComparer<TestClass, ITestCompareIntention>>();
     }
 
-    #endregion
 
     /// <summary>
     /// Tests the compare infrastructure.
@@ -239,7 +237,6 @@ public class ToManyComparerTests
         result.ShouldBeFalse();
     }
 
-    #region private test classes and test class helpers
 
     private class TestClass
     {
@@ -279,5 +276,4 @@ public class ToManyComparerTests
             registrations.RegisterAttribute(x => x.TestValue1);
         }
     }
-    #endregion
 }

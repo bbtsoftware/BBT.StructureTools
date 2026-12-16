@@ -13,7 +13,6 @@ using Xunit;
 
 public class SubComparerUsingComparerTests
 {
-    #region Members, Setup
     private static IComparer<TestClassParent, ITestCompareIntention> parentCompare;
     private readonly IComparer<TestClassChild, ITestCompareIntention> testCandidate;
 
@@ -28,7 +27,6 @@ public class SubComparerUsingComparerTests
         this.testCandidate = kernel.Get<IComparer<TestClassChild, ITestCompareIntention>>();
     }
 
-    #endregion
 
     /// <summary>
     /// Tests equals.
@@ -171,7 +169,6 @@ public class SubComparerUsingComparerTests
         result.ShouldBeTrue();
     }
 
-    #region private test classes and test class helpers
 
     private class TestClassParent
     {
@@ -204,5 +201,4 @@ public class SubComparerUsingComparerTests
                 .RegisterSubCompare(parentCompare);
         }
     }
-    #endregion
 }
