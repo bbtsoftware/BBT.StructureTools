@@ -14,7 +14,6 @@ using Xunit;
 
 public class CopyOperationCreateToManyFromGenericStrategyIntTests
 {
-    #region setup
 
     private readonly ICopy<ParentTestClass> testCandidate;
 
@@ -29,8 +28,6 @@ public class CopyOperationCreateToManyFromGenericStrategyIntTests
 
         this.testCandidate = kernel.Get<ICopy<IParentTestClass>>();
     }
-
-    #endregion
 
     /// <summary>
     /// Tests whether the strategy is actually being used during copy.
@@ -118,8 +115,6 @@ public class CopyOperationCreateToManyFromGenericStrategyIntTests
         testClassParentCopy.Children.ShouldNotBeSameAs(testClassParentOriginal.Children);
         testClassParentCopy.Children.ShouldNotBeNull();
     }
-
-    #region test data
 
     /// <summary>
     /// An interface, defining a test class to be used as child in the tests above.
@@ -261,5 +256,4 @@ public class CopyOperationCreateToManyFromGenericStrategyIntTests
             return new TestStrategy();
         }
     }
-    #endregion
 }

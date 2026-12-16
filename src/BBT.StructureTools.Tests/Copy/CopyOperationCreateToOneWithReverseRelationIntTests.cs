@@ -11,7 +11,6 @@ using Xunit;
 
 public class CopyOperationCreateToOneWithReverseRelationIntTests
 {
-    #region members and setup
     private readonly ICopy<IParentTestClass> testCandidate;
 
     public CopyOperationCreateToOneWithReverseRelationIntTests()
@@ -23,8 +22,6 @@ public class CopyOperationCreateToOneWithReverseRelationIntTests
 
         this.testCandidate = kernel.Get<ICopy<IParentTestClass>>();
     }
-
-    #endregion
 
     /// <summary>
     /// Tests ICopy.Copy.
@@ -83,8 +80,6 @@ public class CopyOperationCreateToOneWithReverseRelationIntTests
         // Check if the Child of the copied class is null
         testClassParentCopy.Child.ShouldBeNull();
     }
-
-    #region test data
 
     /// <summary>
     /// An interface, defining a test class to be used as child in the tests above.
@@ -146,5 +141,4 @@ public class CopyOperationCreateToOneWithReverseRelationIntTests
                 x => x.ParentReference);
         }
     }
-    #endregion
 }
