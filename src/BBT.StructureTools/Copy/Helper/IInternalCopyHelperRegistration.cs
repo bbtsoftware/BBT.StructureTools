@@ -1,17 +1,16 @@
 ﻿using BBT.StructureTools.Copy.Operation;
 
-namespace BBT.StructureTools.Copy.Helper
+namespace BBT.StructureTools.Copy.Helper;
+
+/// <summary>
+/// Internal part of <see cref="ICopyHelperRegistration{T}"/>.
+/// </summary>
+/// <typeparam name="T">see above.</typeparam>
+internal interface IInternalCopyHelperRegistration<T> : ICopyHelperRegistration<T>
+    where T : class
 {
     /// <summary>
-    /// Internal part of <see cref="ICopyHelperRegistration{T}"/>.
+    /// Ends the registrations and start the operation phase.
     /// </summary>
-    /// <typeparam name="T">see above.</typeparam>
-    internal interface IInternalCopyHelperRegistration<T> : ICopyHelperRegistration<T>
-        where T : class
-    {
-        /// <summary>
-        /// Ends the registrations and start the operation phase.
-        /// </summary>
-        ICopyOperation<T> EndRegistrations();
-    }
+    ICopyOperation<T> EndRegistrations();
 }

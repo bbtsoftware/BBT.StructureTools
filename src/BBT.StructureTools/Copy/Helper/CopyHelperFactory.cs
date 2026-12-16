@@ -4,33 +4,32 @@ using BBT.StructureTools.Copy;
 using BBT.StructureTools.Extension;
 using BBT.StructureTools.Initialization;
 
-namespace BBT.StructureTools.Copy.Helper
+namespace BBT.StructureTools.Copy.Helper;
+
+/// <inheritdoc/>
+internal class CopyHelperFactory<TTarget, TConcreteTarget>
+    : ICopyHelperFactory<TTarget, TConcreteTarget>
+    where TTarget : class
+    where TConcreteTarget : class, TTarget, new()
 {
     /// <inheritdoc/>
-    internal class CopyHelperFactory<TTarget, TConcreteTarget>
-        : ICopyHelperFactory<TTarget, TConcreteTarget>
-        where TTarget : class
-        where TConcreteTarget : class, TTarget, new()
+    public ICreateCopyHelper<TTarget, TConcreteTarget, TReverseRelation> GetCopyHelper<TReverseRelation>(
+        Expression<Func<TTarget, TReverseRelation>> reverseRelationFunc)
+        where TReverseRelation : class
     {
-        /// <inheritdoc/>
-        public ICreateCopyHelper<TTarget, TConcreteTarget, TReverseRelation> GetCopyHelper<TReverseRelation>(
-            Expression<Func<TTarget, TReverseRelation>> reverseRelationFunc)
-            where TReverseRelation : class
-        {
-            reverseRelationFunc.NotNull(nameof(reverseRelationFunc));
+        reverseRelationFunc.NotNull(nameof(reverseRelationFunc));
 
-            var copyHelper = IocHandler.Instance.IocResolver
-                .GetInstance<ICreateCopyHelper<TTarget, TConcreteTarget, TReverseRelation>>();
-            copyHelper.SetupReverseRelation(reverseRelationFunc);
-            return copyHelper;
-        }
+        var copyHelper = IocHandler.Instance.IocResolver
+            .GetInstance<ICreateCopyHelper<TTarget, TConcreteTarget, TReverseRelation>>();
+        copyHelper.SetupReverseRelation(reverseRelationFunc);
+        return copyHelper;
+    }
 
-        /// <inheritdoc/>
-        public ICreateCopyHelper<TTarget, TConcreteTarget> GetCopyHelper()
-        {
-            var copyHelper = IocHandler.Instance.IocResolver
-                .GetInstance<ICreateCopyHelper<TTarget, TConcreteTarget>>();
-            return copyHelper;
-        }
+    /// <inheritdoc/>
+    public ICreateCopyHelper<TTarget, TConcreteTarget> GetCopyHelper()
+    {
+        var copyHelper = IocHandler.Instance.IocResolver
+            .GetInstance<ICreateCopyHelper<TTarget, TConcreteTarget>>();
+        return copyHelper;
     }
 }

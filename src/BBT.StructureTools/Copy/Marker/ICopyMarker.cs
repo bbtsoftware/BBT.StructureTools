@@ -1,9 +1,8 @@
-﻿namespace BBT.StructureTools.Copy.Marker
+﻿namespace BBT.StructureTools.Copy.Marker;
+
+/// <summary>
+/// Marker interface for anything that copies stuff.
+/// </summary>
+public interface ICopyMarker
 {
-    /// <summary>
-    /// Marker interface for anything that copies stuff.
-    /// </summary>
-    public interface ICopyMarker
-    {
-    }
 }

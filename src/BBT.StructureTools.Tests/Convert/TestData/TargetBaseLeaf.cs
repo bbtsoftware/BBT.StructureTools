@@ -1,34 +1,33 @@
 ﻿// Copyright © BBT Software AG. All rights reserved.
 
-namespace BBT.StructureTools.Tests.Convert.TestData
+namespace BBT.StructureTools.Tests.Convert.TestData;
+
+using System;
+using System.Collections.Generic;
+
+/// <summary>
+/// Test data for convert tests.
+/// </summary>
+public class TargetBaseLeaf
 {
-    using System;
-    using System.Collections.Generic;
+    private TargetRoot root;
 
     /// <summary>
-    /// Test data for convert tests.
+    /// Gets or sets Root.
     /// </summary>
-    public class TargetBaseLeaf
+    public TargetRoot TargetRoot
     {
-        private TargetRoot root;
-
-        /// <summary>
-        /// Gets or sets Root.
-        /// </summary>
-        public TargetRoot TargetRoot
+        get
         {
-            get
-            {
-                return this.root;
-            }
+            return this.root;
+        }
 
-            set
+        set
+        {
+            this.root = value;
+            if (value != null)
             {
-                this.root = value;
-                if (value != null)
-                {
-                    value.TargetLeafs.Add(this);
-                }
+                value.TargetLeafs.Add(this);
             }
         }
     }

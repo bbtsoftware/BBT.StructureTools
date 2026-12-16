@@ -1,68 +1,67 @@
-namespace BBT.StructureTools.Tests.Convert
+namespace BBT.StructureTools.Tests.Convert;
+
+using System;
+using System.Collections.Generic;
+using BBT.StrategyPattern;
+using BBT.StructureTools.Convert;
+using BBT.StructureTools.Extensions.Convert;
+using BBT.StructureTools.Tests.Convert.Registrations;
+using BBT.StructureTools.Tests.Convert.Registrations.WholeStructure;
+using BBT.StructureTools.Tests.Convert.TestData;
+using BBT.StructureTools.Tests.TestTools;
+using Ninject;
+using Shouldly;
+using Xunit;
+
+public class CreateConvertFromStrategyHelperTests
 {
-    using System;
-    using System.Collections.Generic;
-    using BBT.StrategyPattern;
-    using BBT.StructureTools.Convert;
-    using BBT.StructureTools.Extensions.Convert;
-    using BBT.StructureTools.Tests.Convert.Registrations;
-    using BBT.StructureTools.Tests.Convert.Registrations.WholeStructure;
-    using BBT.StructureTools.Tests.Convert.TestData;
-    using BBT.StructureTools.Tests.TestTools;
-    using Ninject;
-    using Shouldly;
-    using Xunit;
+    private static IKernel container;
 
-    public class CreateConvertFromStrategyHelperTests
+    public CreateConvertFromStrategyHelperTests()
     {
-        private static IKernel container;
+        container = TestIocContainer.Initialize();
+    }
 
-        public CreateConvertFromStrategyHelperTests()
-        {
-            container = TestIocContainer.Initialize();
-        }
+    [Fact]
+    public void CreateTarget_NoReverseRelation_CreateAndConvert()
+    {
+        container.Bind(typeof(ICreateConvertFromStrategyHelper<,,>)).To(typeof(CreateConvertFromStrategyHelper<,,>));
+        container.Bind(typeof(IGenericStrategyProvider<,>)).To(typeof(GenericStrategyProvider<,>));
+        container.Bind<ICreateConvertStrategy<SourceBaseLeaf, TargetBaseLeaf, IForTest>>().To<CreateConvertStrategy<SourceBaseLeaf, SourceDerivedLeaf, TargetBaseLeaf, TargetDerivedLeaf, TargetDerivedLeaf, IForTest>>();
+        container.Bind<IConvertRegistrations<SourceDerivedLeaf, TargetDerivedLeaf, IForTest>>().To<DerivedLeafToTargetDerivedLeafConvertRegistrations>();
 
-        [Fact]
-        public void CreateTarget_NoReverseRelation_CreateAndConvert()
-        {
-            container.Bind(typeof(ICreateConvertFromStrategyHelper<,,>)).To(typeof(CreateConvertFromStrategyHelper<,,>));
-            container.Bind(typeof(IGenericStrategyProvider<,>)).To(typeof(GenericStrategyProvider<,>));
-            container.Bind<ICreateConvertStrategy<SourceBaseLeaf, TargetBaseLeaf, IForTest>>().To<CreateConvertStrategy<SourceBaseLeaf, SourceDerivedLeaf, TargetBaseLeaf, TargetDerivedLeaf, TargetDerivedLeaf, IForTest>>();
-            container.Bind<IConvertRegistrations<SourceDerivedLeaf, TargetDerivedLeaf, IForTest>>().To<DerivedLeafToTargetDerivedLeafConvertRegistrations>();
+        var testCandidate = container.Get<ICreateConvertFromStrategyHelper<SourceBaseLeaf, TargetBaseLeaf, IForTest>>();
 
-            var testCandidate = container.Get<ICreateConvertFromStrategyHelper<SourceBaseLeaf, TargetBaseLeaf, IForTest>>();
+        var processings = new List<IBaseAdditionalProcessing>();
+        var source = new SourceDerivedLeaf();
+        var target = testCandidate.Create(source);
+        testCandidate.Convert(source, target, processings);
 
-            var processings = new List<IBaseAdditionalProcessing>();
-            var source = new SourceDerivedLeaf();
-            var target = testCandidate.Create(source);
-            testCandidate.Convert(source, target, processings);
+        target.ShouldNotBeNull();
+        target.ShouldBeOfType<TargetDerivedLeaf>();
+        ((TargetDerivedLeaf)target).OriginId.ShouldBe(source.Id);
+    }
 
-            target.ShouldNotBeNull();
-            target.ShouldBeOfType<TargetDerivedLeaf>();
-            ((TargetDerivedLeaf)target).OriginId.ShouldBe(source.Id);
-        }
+    [Fact]
+    public void CreateTarget_WithReverseRelation_CreateAndConvert()
+    {
+        container.Bind(typeof(ICreateConvertFromStrategyHelper<,,,>)).To(typeof(CreateConvertFromStrategyHelperReverse<,,,>));
+        container.Bind(typeof(IGenericStrategyProvider<,>)).To(typeof(GenericStrategyProvider<,>));
+        container.Bind<ICreateConvertStrategy<SourceBaseLeaf, TargetBaseLeaf, IForTest>>().To<CreateConvertStrategy<SourceBaseLeaf, SourceDerivedLeaf, TargetBaseLeaf, TargetDerivedLeaf, TargetDerivedLeaf, IForTest>>();
+        container.Bind<IConvertRegistrations<SourceDerivedLeaf, TargetDerivedLeaf, IForTest>>().To<DerivedLeafToTargetDerivedLeafConvertRegistrations>();
 
-        [Fact]
-        public void CreateTarget_WithReverseRelation_CreateAndConvert()
-        {
-            container.Bind(typeof(ICreateConvertFromStrategyHelper<,,,>)).To(typeof(CreateConvertFromStrategyHelperReverse<,,,>));
-            container.Bind(typeof(IGenericStrategyProvider<,>)).To(typeof(GenericStrategyProvider<,>));
-            container.Bind<ICreateConvertStrategy<SourceBaseLeaf, TargetBaseLeaf, IForTest>>().To<CreateConvertStrategy<SourceBaseLeaf, SourceDerivedLeaf, TargetBaseLeaf, TargetDerivedLeaf, TargetDerivedLeaf, IForTest>>();
-            container.Bind<IConvertRegistrations<SourceDerivedLeaf, TargetDerivedLeaf, IForTest>>().To<DerivedLeafToTargetDerivedLeafConvertRegistrations>();
+        var testCandidate = container.Get<ICreateConvertFromStrategyHelper<SourceBaseLeaf, TargetBaseLeaf, TargetRoot, IForTest>>();
+        testCandidate.SetupReverseRelation(x => x.TargetRoot);
 
-            var testCandidate = container.Get<ICreateConvertFromStrategyHelper<SourceBaseLeaf, TargetBaseLeaf, TargetRoot, IForTest>>();
-            testCandidate.SetupReverseRelation(x => x.TargetRoot);
+        var processings = new List<IBaseAdditionalProcessing>();
+        var source = new SourceDerivedLeaf();
+        var reverseRelation = new TargetRoot();
+        var target = testCandidate.Create(source, reverseRelation);
+        testCandidate.Convert(source, target, processings);
 
-            var processings = new List<IBaseAdditionalProcessing>();
-            var source = new SourceDerivedLeaf();
-            var reverseRelation = new TargetRoot();
-            var target = testCandidate.Create(source, reverseRelation);
-            testCandidate.Convert(source, target, processings);
-
-            target.ShouldNotBeNull();
-            target.ShouldBeOfType<TargetDerivedLeaf>();
-            ((TargetDerivedLeaf)target).OriginId.ShouldBe(source.Id);
-            target.TargetRoot.ShouldBe(reverseRelation);
-        }
+        target.ShouldNotBeNull();
+        target.ShouldBeOfType<TargetDerivedLeaf>();
+        ((TargetDerivedLeaf)target).OriginId.ShouldBe(source.Id);
+        target.TargetRoot.ShouldBe(reverseRelation);
     }
 }

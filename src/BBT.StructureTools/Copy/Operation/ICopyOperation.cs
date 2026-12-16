@@ -1,14 +1,13 @@
-﻿namespace BBT.StructureTools.Copy.Operation
+﻿namespace BBT.StructureTools.Copy.Operation;
+
+/// <summary>
+/// Strategy to copy the different attribute types.
+/// </summary>
+/// <typeparam name="T">Type of class to copy.</typeparam>
+public interface ICopyOperation<in T>
 {
     /// <summary>
-    /// Strategy to copy the different attribute types.
+    /// Copies a single element.
     /// </summary>
-    /// <typeparam name="T">Type of class to copy.</typeparam>
-    public interface ICopyOperation<in T>
-    {
-        /// <summary>
-        /// Copies a single element.
-        /// </summary>
-        void Copy(T source, T target, ICopyCallContext copyCallContext);
-    }
+    void Copy(T source, T target, ICopyCallContext copyCallContext);
 }

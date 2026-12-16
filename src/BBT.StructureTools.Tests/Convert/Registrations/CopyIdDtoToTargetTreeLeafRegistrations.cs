@@ -1,26 +1,25 @@
 ﻿// Copyright © BBT Software AG. All rights reserved.
 
-namespace BBT.StructureTools.Tests.Convert.Registrations
+namespace BBT.StructureTools.Tests.Convert.Registrations;
+
+using BBT.StructureTools.Convert;
+using BBT.StructureTools.Extension;
+using BBT.StructureTools.Tests.Convert.TestData;
+
+/// <summary>
+/// Registrations for test purposes.
+/// </summary>
+public class CopyIdDtoToTargetTreeLeafRegistrations : IConvertRegistrations<IdDto, TargetTreeLeaf, IForTest>
 {
-    using BBT.StructureTools.Convert;
-    using BBT.StructureTools.Extension;
-    using BBT.StructureTools.Tests.Convert.TestData;
-
     /// <summary>
-    /// Registrations for test purposes.
+    /// See <see cref="IConvertRegistrations{TSource, TTarget, TConvertIntention}.DoRegistrations"/>.
     /// </summary>
-    public class CopyIdDtoToTargetTreeLeafRegistrations : IConvertRegistrations<IdDto, TargetTreeLeaf, IForTest>
+    public void DoRegistrations(IConvertRegistration<IdDto, TargetTreeLeaf> registrations)
     {
-        /// <summary>
-        /// See <see cref="IConvertRegistrations{TSource, TTarget, TConvertIntention}.DoRegistrations"/>.
-        /// </summary>
-        public void DoRegistrations(IConvertRegistration<IdDto, TargetTreeLeaf> registrations)
-        {
-            registrations.NotNull(nameof(registrations));
+        registrations.NotNull(nameof(registrations));
 
-            registrations.RegisterCopyAttribute(
-                x => x.Id,
-                x => x.OriginId);
-        }
+        registrations.RegisterCopyAttribute(
+            x => x.Id,
+            x => x.OriginId);
     }
 }

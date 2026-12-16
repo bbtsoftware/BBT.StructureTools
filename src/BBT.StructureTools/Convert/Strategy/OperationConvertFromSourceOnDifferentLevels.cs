@@ -4,57 +4,56 @@ using BBT.StructureTools;
 using BBT.StructureTools.Convert;
 using BBT.StructureTools.Extension;
 
-namespace BBT.StructureTools.Convert.Strategy
+namespace BBT.StructureTools.Convert.Strategy;
+
+/// <inheritdoc/>
+internal class OperationConvertFromSourceOnDifferentLevels<TSource, TTarget, TSourceValue, TTargetValue, TConvertIntention>
+    : IOperationConvertFromSourceOnDifferentLevels<TSource, TTarget, TSourceValue, TTargetValue, TConvertIntention>
+    where TSource : class
+    where TTarget : class
+    where TSourceValue : class
+    where TTargetValue : class
+    where TConvertIntention : IBaseConvertIntention
 {
-    /// <inheritdoc/>
-    internal class OperationConvertFromSourceOnDifferentLevels<TSource, TTarget, TSourceValue, TTargetValue, TConvertIntention>
-        : IOperationConvertFromSourceOnDifferentLevels<TSource, TTarget, TSourceValue, TTargetValue, TConvertIntention>
-        where TSource : class
-        where TTarget : class
-        where TSourceValue : class
-        where TTargetValue : class
-        where TConvertIntention : IBaseConvertIntention
+    private readonly IConvert<TSourceValue, TTargetValue, TConvertIntention> convert;
+
+    private Func<TSource, TSourceValue> sourceFunc;
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="OperationConvertFromSourceOnDifferentLevels{TSource,TTarget,TSourceValue, TTargetValue, TConvertIntention}" /> class.
+    /// </summary>
+    public OperationConvertFromSourceOnDifferentLevels(
+        IConvert<TSourceValue, TTargetValue, TConvertIntention> convert)
     {
-        private readonly IConvert<TSourceValue, TTargetValue, TConvertIntention> convert;
+        convert.NotNull(nameof(convert));
+        this.convert = convert;
+    }
 
-        private Func<TSource, TSourceValue> sourceFunc;
+    /// <inheritdoc/>
+    public void Initialize(
+        Func<TSource, TSourceValue> sourceFunc)
+    {
+        sourceFunc.NotNull(nameof(sourceFunc));
+        this.sourceFunc = sourceFunc;
+    }
 
-        /// <summary>
-        /// Initializes a new instance of the <see cref="OperationConvertFromSourceOnDifferentLevels{TSource,TTarget,TSourceValue, TTargetValue, TConvertIntention}" /> class.
-        /// </summary>
-        public OperationConvertFromSourceOnDifferentLevels(
-            IConvert<TSourceValue, TTargetValue, TConvertIntention> convert)
+    /// <inheritdoc/>
+    public void Execute(
+        TSource source,
+        TTarget target,
+        ICollection<IBaseAdditionalProcessing> additionalProcessings)
+    {
+        source.NotNull(nameof(source));
+        target.NotNull(nameof(target));
+        additionalProcessings.NotNull(nameof(additionalProcessings));
+        target.IsOfType<TTargetValue>(nameof(target));
+
+        var actualSource = this.sourceFunc(source);
+        if (actualSource == null)
         {
-            convert.NotNull(nameof(convert));
-            this.convert = convert;
+            return;
         }
 
-        /// <inheritdoc/>
-        public void Initialize(
-            Func<TSource, TSourceValue> sourceFunc)
-        {
-            sourceFunc.NotNull(nameof(sourceFunc));
-            this.sourceFunc = sourceFunc;
-        }
-
-        /// <inheritdoc/>
-        public void Execute(
-            TSource source,
-            TTarget target,
-            ICollection<IBaseAdditionalProcessing> additionalProcessings)
-        {
-            source.NotNull(nameof(source));
-            target.NotNull(nameof(target));
-            additionalProcessings.NotNull(nameof(additionalProcessings));
-            target.IsOfType<TTargetValue>(nameof(target));
-
-            var actualSource = this.sourceFunc(source);
-            if (actualSource == null)
-            {
-                return;
-            }
-
-            this.convert.Convert(actualSource, target as TTargetValue, additionalProcessings);
-        }
+        this.convert.Convert(actualSource, target as TTargetValue, additionalProcessings);
     }
 }

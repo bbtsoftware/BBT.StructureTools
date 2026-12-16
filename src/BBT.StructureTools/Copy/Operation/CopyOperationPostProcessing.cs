@@ -3,28 +3,27 @@ using BBT.StructureTools;
 using BBT.StructureTools.Copy;
 using BBT.StructureTools.Extension;
 
-namespace BBT.StructureTools.Copy.Operation
+namespace BBT.StructureTools.Copy.Operation;
+
+/// <inheritdoc/>
+internal class CopyOperationPostProcessing<T> : ICopyOperationPostProcessing<T>
+    where T : class
 {
+    private Collection<IBaseAdditionalProcessing> additionalProcessings;
+
     /// <inheritdoc/>
-    internal class CopyOperationPostProcessing<T> : ICopyOperationPostProcessing<T>
-        where T : class
+    public void Copy(T source, T target, ICopyCallContext copyCallContext)
     {
-        private Collection<IBaseAdditionalProcessing> additionalProcessings;
+        copyCallContext.NotNull(nameof(copyCallContext));
+        this.additionalProcessings.NotNull(nameof(this.additionalProcessings));
 
-        /// <inheritdoc/>
-        public void Copy(T source, T target, ICopyCallContext copyCallContext)
-        {
-            copyCallContext.NotNull(nameof(copyCallContext));
-            this.additionalProcessings.NotNull(nameof(this.additionalProcessings));
+        copyCallContext.AdditionalProcessings.AddRangeToMe(this.additionalProcessings);
+    }
 
-            copyCallContext.AdditionalProcessings.AddRangeToMe(this.additionalProcessings);
-        }
-
-        /// <inheritdoc/>
-        public void Initialize(Collection<IBaseAdditionalProcessing> additionalProcessings)
-        {
-            additionalProcessings.NotNull(nameof(additionalProcessings));
-            this.additionalProcessings = additionalProcessings;
-        }
+    /// <inheritdoc/>
+    public void Initialize(Collection<IBaseAdditionalProcessing> additionalProcessings)
+    {
+        additionalProcessings.NotNull(nameof(additionalProcessings));
+        this.additionalProcessings = additionalProcessings;
     }
 }

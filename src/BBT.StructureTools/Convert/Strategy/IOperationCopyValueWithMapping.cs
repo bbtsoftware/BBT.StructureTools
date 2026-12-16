@@ -1,27 +1,26 @@
 ﻿using System;
 using System.Linq.Expressions;
 
-namespace BBT.StructureTools.Convert.Strategy
+namespace BBT.StructureTools.Convert.Strategy;
+
+/// <summary>
+/// Strategy to copy <see cref="DateTime"/>.
+/// </summary>
+/// <typeparam name="TSource">The source to copy from.</typeparam>
+/// <typeparam name="TTarget">The target to copy to.</typeparam>
+/// <typeparam name="TSourceValue">The type of the source attribute to copy from.</typeparam>
+/// <typeparam name="TTargetValue">The type of the target attribute to copy to.</typeparam>
+public interface IOperationCopyValueWithMapping<TSource, TTarget, TSourceValue, TTargetValue>
+    : IConvertOperation<TSource, TTarget>
+    where TSource : class
+    where TTarget : class
 {
     /// <summary>
-    /// Strategy to copy <see cref="DateTime"/>.
+    /// Initializes the <see cref="IConvertOperation{TSource,TTarget}"/>.
     /// </summary>
-    /// <typeparam name="TSource">The source to copy from.</typeparam>
-    /// <typeparam name="TTarget">The target to copy to.</typeparam>
-    /// <typeparam name="TSourceValue">The type of the source attribute to copy from.</typeparam>
-    /// <typeparam name="TTargetValue">The type of the target attribute to copy to.</typeparam>
-    public interface IOperationCopyValueWithMapping<TSource, TTarget, TSourceValue, TTargetValue>
-        : IConvertOperation<TSource, TTarget>
-        where TSource : class
-        where TTarget : class
-    {
-        /// <summary>
-        /// Initializes the <see cref="IConvertOperation{TSource,TTarget}"/>.
-        /// </summary>
-        /// <param name="sourceFunc">Declares the source attribute to copy from.</param>
-        /// <param name="targetExpression">Declares the target attribute to copy to.</param>
-        void Initialize(
-            Func<TSource, TSourceValue> sourceFunc,
-            Expression<Func<TTarget, TTargetValue>> targetExpression);
-    }
+    /// <param name="sourceFunc">Declares the source attribute to copy from.</param>
+    /// <param name="targetExpression">Declares the target attribute to copy to.</param>
+    void Initialize(
+        Func<TSource, TSourceValue> sourceFunc,
+        Expression<Func<TTarget, TTargetValue>> targetExpression);
 }

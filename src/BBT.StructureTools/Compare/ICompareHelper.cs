@@ -1,22 +1,21 @@
 ﻿using System.Collections.Generic;
 
-namespace BBT.StructureTools.Compare
+namespace BBT.StructureTools.Compare;
+
+/// <summary>
+/// Provides compare functionality.
+/// </summary>
+public interface ICompareHelper
 {
     /// <summary>
-    /// Provides compare functionality.
+    /// Start the compare post process if it's needed.
     /// </summary>
-    public interface ICompareHelper
-    {
-        /// <summary>
-        /// Start the compare post process if it's needed.
-        /// </summary>
-        /// <typeparam name="T">Type of class to compare.</typeparam>
-        /// <typeparam name="TIntention">Type of comparer intention.</typeparam>
-        void DoComparePostProcessing<T, TIntention>(
-            T candidate1Nullable,
-            T candidate2Nullable,
-            ICollection<IBaseAdditionalProcessing> additionalProcessings)
-            where T : class
-            where TIntention : IBaseComparerIntention;
-    }
+    /// <typeparam name="T">Type of class to compare.</typeparam>
+    /// <typeparam name="TIntention">Type of comparer intention.</typeparam>
+    void DoComparePostProcessing<T, TIntention>(
+        T candidate1Nullable,
+        T candidate2Nullable,
+        ICollection<IBaseAdditionalProcessing> additionalProcessings)
+        where T : class
+        where TIntention : IBaseComparerIntention;
 }

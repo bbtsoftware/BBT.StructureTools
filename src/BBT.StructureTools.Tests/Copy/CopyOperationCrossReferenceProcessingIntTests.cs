@@ -1,105 +1,104 @@
-namespace BBT.StructureTools.Tests.Copy
+namespace BBT.StructureTools.Tests.Copy;
+
+using System.Collections.Generic;
+using BBT.StructureTools.Copy;
+using BBT.StructureTools.Copy.Helper;
+using BBT.StructureTools.Tests.TestTools;
+using Ninject;
+using Shouldly;
+using Xunit;
+
+public class CopyOperationCrossReferenceProcessingIntTests
 {
-    using System.Collections.Generic;
-    using BBT.StructureTools.Copy;
-    using BBT.StructureTools.Copy.Helper;
-    using BBT.StructureTools.Tests.TestTools;
-    using Ninject;
-    using Shouldly;
-    using Xunit;
+    private readonly ICopy<TestClass> testCandidate;
 
-    public class CopyOperationCrossReferenceProcessingIntTests
+    public CopyOperationCrossReferenceProcessingIntTests()
     {
-        private readonly ICopy<TestClass> testCandidate;
+        var kernel = TestIocContainer.Initialize();
 
-        public CopyOperationCrossReferenceProcessingIntTests()
+        kernel.Bind<ICopyRegistrations<TestClass>>().To<TestClassCopyRegistrations>();
+        kernel.Bind<ICopyRegistrations<TestClassChild>>().To<TestClassChildCopyRegistrations>();
+        kernel.Bind<ICopyRegistrations<TestClassCrossReferencedChild>>().To<TestClassCrossReferencedChildCopyRegistrations>();
+
+        this.testCandidate = kernel.Get<ICopy<TestClass>>();
+    }
+
+    /// <summary>
+    /// Tests ICopy.Copy.
+    /// </summary>
+    [Fact]
+    public void MustExecuteAndSetCrossReferenceRegistrations()
+    {
+        // Arrange
+        var crossReferenceSource = new TestClassCrossReferencedChild();
+        var source = new TestClass();
+        crossReferenceSource.Parent = source;
+        source.TestClassCrossReferencedChild = crossReferenceSource;
+        source.TestClassChild = new TestClassChild
         {
-            var kernel = TestIocContainer.Initialize();
+            Parent = source,
+            CrossReference = crossReferenceSource,
+        };
+        var target = new TestClass();
 
-            kernel.Bind<ICopyRegistrations<TestClass>>().To<TestClassCopyRegistrations>();
-            kernel.Bind<ICopyRegistrations<TestClassChild>>().To<TestClassChildCopyRegistrations>();
-            kernel.Bind<ICopyRegistrations<TestClassCrossReferencedChild>>().To<TestClassCrossReferencedChildCopyRegistrations>();
+        // Act
+        this.testCandidate.Copy(source, target, new List<IBaseAdditionalProcessing>());
 
-            this.testCandidate = kernel.Get<ICopy<TestClass>>();
+        // Assert
+        crossReferenceSource.ShouldNotBeSameAs(target.TestClassCrossReferencedChild);
+        target.TestClassCrossReferencedChild.ShouldBeSameAs(target.TestClassChild.CrossReference);
+    }
+
+    private class TestClass
+    {
+        public TestClassChild TestClassChild { get; set; }
+
+        public TestClassCrossReferencedChild TestClassCrossReferencedChild { get; set; }
+    }
+
+    private class TestClassChild
+    {
+        public TestClass Parent { get; set; }
+
+        public TestClassCrossReferencedChild CrossReference { get; set; }
+    }
+
+    private class TestClassCrossReferencedChild
+    {
+        public TestClass Parent { get; set; }
+    }
+
+    private class TestClassCopyRegistrations : ICopyRegistrations<TestClass>
+    {
+        public void DoRegistrations(ICopyHelperRegistration<TestClass> registrations)
+        {
+            registrations.ShouldNotBeNull();
+
+            registrations
+                .RegisterCrossReferenceProcessing<TestClassCrossReferencedChild, TestClassChild>(
+                    x => x.CrossReference)
+                .RegisterCreateToOneWithReverseRelation<TestClassCrossReferencedChild, TestClassCrossReferencedChild>(
+                    x => x.TestClassCrossReferencedChild,
+                    x => x.Parent)
+                .RegisterCreateToOneWithReverseRelation<TestClassChild, TestClassChild>(
+                    x => x.TestClassChild,
+                    x => x.Parent);
         }
+    }
 
-        /// <summary>
-        /// Tests ICopy.Copy.
-        /// </summary>
-        [Fact]
-        public void MustExecuteAndSetCrossReferenceRegistrations()
+    private class TestClassCrossReferencedChildCopyRegistrations : ICopyRegistrations<TestClassCrossReferencedChild>
+    {
+        public void DoRegistrations(ICopyHelperRegistration<TestClassCrossReferencedChild> registrations)
         {
-            // Arrange
-            var crossReferenceSource = new TestClassCrossReferencedChild();
-            var source = new TestClass();
-            crossReferenceSource.Parent = source;
-            source.TestClassCrossReferencedChild = crossReferenceSource;
-            source.TestClassChild = new TestClassChild
-            {
-                Parent = source,
-                CrossReference = crossReferenceSource,
-            };
-            var target = new TestClass();
-
-            // Act
-            this.testCandidate.Copy(source, target, new List<IBaseAdditionalProcessing>());
-
-            // Assert
-            crossReferenceSource.ShouldNotBeSameAs(target.TestClassCrossReferencedChild);
-            target.TestClassCrossReferencedChild.ShouldBeSameAs(target.TestClassChild.CrossReference);
+            registrations.ShouldNotBeNull();
         }
+    }
 
-        private class TestClass
+    private class TestClassChildCopyRegistrations : ICopyRegistrations<TestClassChild>
+    {
+        public void DoRegistrations(ICopyHelperRegistration<TestClassChild> registrations)
         {
-            public TestClassChild TestClassChild { get; set; }
-
-            public TestClassCrossReferencedChild TestClassCrossReferencedChild { get; set; }
-        }
-
-        private class TestClassChild
-        {
-            public TestClass Parent { get; set; }
-
-            public TestClassCrossReferencedChild CrossReference { get; set; }
-        }
-
-        private class TestClassCrossReferencedChild
-        {
-            public TestClass Parent { get; set; }
-        }
-
-        private class TestClassCopyRegistrations : ICopyRegistrations<TestClass>
-        {
-            public void DoRegistrations(ICopyHelperRegistration<TestClass> registrations)
-            {
-                registrations.ShouldNotBeNull();
-
-                registrations
-                    .RegisterCrossReferenceProcessing<TestClassCrossReferencedChild, TestClassChild>(
-                        x => x.CrossReference)
-                    .RegisterCreateToOneWithReverseRelation<TestClassCrossReferencedChild, TestClassCrossReferencedChild>(
-                        x => x.TestClassCrossReferencedChild,
-                        x => x.Parent)
-                    .RegisterCreateToOneWithReverseRelation<TestClassChild, TestClassChild>(
-                        x => x.TestClassChild,
-                        x => x.Parent);
-            }
-        }
-
-        private class TestClassCrossReferencedChildCopyRegistrations : ICopyRegistrations<TestClassCrossReferencedChild>
-        {
-            public void DoRegistrations(ICopyHelperRegistration<TestClassCrossReferencedChild> registrations)
-            {
-                registrations.ShouldNotBeNull();
-            }
-        }
-
-        private class TestClassChildCopyRegistrations : ICopyRegistrations<TestClassChild>
-        {
-            public void DoRegistrations(ICopyHelperRegistration<TestClassChild> registrations)
-            {
-                registrations.ShouldNotBeNull();
-            }
+            registrations.ShouldNotBeNull();
         }
     }
 }

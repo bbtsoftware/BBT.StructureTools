@@ -1,15 +1,14 @@
 ﻿using BBT.StrategyPattern;
 
-namespace BBT.StructureTools.Copy.Strategy
+namespace BBT.StructureTools.Copy.Strategy;
+
+/// <summary>
+/// Generic strategy factory for criteria of type <typeparamref name="TCriterion"/>
+/// and strategies of type <typeparamref name="TStrategy"/>.
+/// </summary>
+/// <typeparam name="TStrategy">The type of strategy.</typeparam>
+/// <typeparam name="TCriterion">The type of criterium.</typeparam>
+public interface ICopyStrategyProvider<out TStrategy, in TCriterion> : IGenericStrategyProvider<TStrategy, TCriterion>
+    where TStrategy : ICopyStrategy<TCriterion>
 {
-    /// <summary>
-    /// Generic strategy factory for criteria of type <typeparamref name="TCriterion"/>
-    /// and strategies of type <typeparamref name="TStrategy"/>.
-    /// </summary>
-    /// <typeparam name="TStrategy">The type of strategy.</typeparam>
-    /// <typeparam name="TCriterion">The type of criterium.</typeparam>
-    public interface ICopyStrategyProvider<out TStrategy, in TCriterion> : IGenericStrategyProvider<TStrategy, TCriterion>
-        where TStrategy : ICopyStrategy<TCriterion>
-    {
-    }
 }

@@ -5,68 +5,67 @@ using BBT.StructureTools;
 using BBT.StructureTools.Convert;
 using BBT.StructureTools.Extension;
 
-namespace BBT.StructureTools.Convert.Strategy
+namespace BBT.StructureTools.Convert.Strategy;
+
+/// <inheritdoc/>
+internal class OperationCreateToOne<TSource, TTarget, TSourceValue, TTargetValue, TConvertIntention>
+    : IOperationCreateToOne<TSource, TTarget, TSourceValue, TTargetValue, TConvertIntention>
+    where TSource : class
+    where TTarget : class
+    where TSourceValue : class
+    where TTargetValue : class
+    where TConvertIntention : IBaseConvertIntention
 {
+    /// <summary>
+    /// Function to get the source's property value.
+    /// </summary>
+    private Func<TSource, TSourceValue> sourceFunc;
+
+    /// <summary>
+    ///  Expression which declares the target value.
+    /// </summary>
+    private Expression<Func<TTarget, TTargetValue>> targetExpression;
+
+    private ICreateConvertHelper<TSourceValue, TTargetValue, TConvertIntention> createConvertHelper;
+
     /// <inheritdoc/>
-    internal class OperationCreateToOne<TSource, TTarget, TSourceValue, TTargetValue, TConvertIntention>
-        : IOperationCreateToOne<TSource, TTarget, TSourceValue, TTargetValue, TConvertIntention>
-        where TSource : class
-        where TTarget : class
-        where TSourceValue : class
-        where TTargetValue : class
-        where TConvertIntention : IBaseConvertIntention
+    public void Initialize(
+        Func<TSource, TSourceValue> sourceFunc,
+        Expression<Func<TTarget, TTargetValue>> targetExpression,
+        ICreateConvertHelper<TSourceValue, TTargetValue, TConvertIntention> createConvertHelper)
     {
-        /// <summary>
-        /// Function to get the source's property value.
-        /// </summary>
-        private Func<TSource, TSourceValue> sourceFunc;
+        sourceFunc.NotNull(nameof(sourceFunc));
+        targetExpression.NotNull(nameof(targetExpression));
+        createConvertHelper.NotNull(nameof(createConvertHelper));
 
-        /// <summary>
-        ///  Expression which declares the target value.
-        /// </summary>
-        private Expression<Func<TTarget, TTargetValue>> targetExpression;
+        this.sourceFunc = sourceFunc;
+        this.targetExpression = targetExpression;
+        this.createConvertHelper = createConvertHelper;
+    }
 
-        private ICreateConvertHelper<TSourceValue, TTargetValue, TConvertIntention> createConvertHelper;
+    /// <inheritdoc/>
+    public void Execute(
+        TSource source,
+        TTarget target,
+        ICollection<IBaseAdditionalProcessing> additionalProcessings)
+    {
+        source.NotNull(nameof(source));
+        target.NotNull(nameof(target));
+        additionalProcessings.NotNull(nameof(additionalProcessings));
 
-        /// <inheritdoc/>
-        public void Initialize(
-            Func<TSource, TSourceValue> sourceFunc,
-            Expression<Func<TTarget, TTargetValue>> targetExpression,
-            ICreateConvertHelper<TSourceValue, TTargetValue, TConvertIntention> createConvertHelper)
+        var sourceValue = this.sourceFunc.Invoke(source);
+
+        if (sourceValue == null)
         {
-            sourceFunc.NotNull(nameof(sourceFunc));
-            targetExpression.NotNull(nameof(targetExpression));
-            createConvertHelper.NotNull(nameof(createConvertHelper));
-
-            this.sourceFunc = sourceFunc;
-            this.targetExpression = targetExpression;
-            this.createConvertHelper = createConvertHelper;
+            return;
         }
 
-        /// <inheritdoc/>
-        public void Execute(
-            TSource source,
-            TTarget target,
-            ICollection<IBaseAdditionalProcessing> additionalProcessings)
-        {
-            source.NotNull(nameof(source));
-            target.NotNull(nameof(target));
-            additionalProcessings.NotNull(nameof(additionalProcessings));
+        var targetValue = this.createConvertHelper.Create(sourceValue);
 
-            var sourceValue = this.sourceFunc.Invoke(source);
+        target.SetPropertyValue(
+            this.targetExpression,
+            targetValue);
 
-            if (sourceValue == null)
-            {
-                return;
-            }
-
-            var targetValue = this.createConvertHelper.Create(sourceValue);
-
-            target.SetPropertyValue(
-                this.targetExpression,
-                targetValue);
-
-            this.createConvertHelper.Convert(sourceValue, targetValue, additionalProcessings);
-        }
+        this.createConvertHelper.Convert(sourceValue, targetValue, additionalProcessings);
     }
 }

@@ -3,59 +3,58 @@ using System.Linq;
 using BBT.StructureTools;
 using BBT.StructureTools.Extension;
 
-namespace BBT.StructureTools.Convert
+namespace BBT.StructureTools.Convert;
+
+/// <inheritdoc/>
+internal class ConvertHelper : IConvertHelper
 {
     /// <inheritdoc/>
-    internal class ConvertHelper : IConvertHelper
+    public void DoConvertPreProcessing<TSourceClass, TTargetClass>(
+        TSourceClass source,
+        TTargetClass target,
+        ICollection<IBaseAdditionalProcessing> additionalProcessings)
+        where TSourceClass : class
+        where TTargetClass : class
     {
-        /// <inheritdoc/>
-        public void DoConvertPreProcessing<TSourceClass, TTargetClass>(
-            TSourceClass source,
-            TTargetClass target,
-            ICollection<IBaseAdditionalProcessing> additionalProcessings)
-            where TSourceClass : class
-            where TTargetClass : class
+        source.NotNull(nameof(source));
+        target.NotNull(nameof(target));
+        additionalProcessings.NotNull(nameof(additionalProcessings));
+
+        foreach (var addProcessing in additionalProcessings.OfType<IConvertPreProcessing<TSourceClass, TTargetClass>>())
         {
-            source.NotNull(nameof(source));
-            target.NotNull(nameof(target));
-            additionalProcessings.NotNull(nameof(additionalProcessings));
-
-            foreach (var addProcessing in additionalProcessings.OfType<IConvertPreProcessing<TSourceClass, TTargetClass>>())
-            {
-                addProcessing.DoPreProcessing(source, target);
-            }
+            addProcessing.DoPreProcessing(source, target);
         }
+    }
 
-        /// <inheritdoc/>
-        public void DoConvertPostProcessing<TSourceClass, TTargetClass>(
-            TSourceClass source,
-            TTargetClass target,
-            ICollection<IBaseAdditionalProcessing> additionalProcessings)
-            where TSourceClass : class
-            where TTargetClass : class
+    /// <inheritdoc/>
+    public void DoConvertPostProcessing<TSourceClass, TTargetClass>(
+        TSourceClass source,
+        TTargetClass target,
+        ICollection<IBaseAdditionalProcessing> additionalProcessings)
+        where TSourceClass : class
+        where TTargetClass : class
+    {
+        source.NotNull(nameof(source));
+        target.NotNull(nameof(target));
+        additionalProcessings.NotNull(nameof(additionalProcessings));
+
+        foreach (var addProcessing in additionalProcessings.OfType<IConvertPostProcessing<TSourceClass, TTargetClass>>())
         {
-            source.NotNull(nameof(source));
-            target.NotNull(nameof(target));
-            additionalProcessings.NotNull(nameof(additionalProcessings));
-
-            foreach (var addProcessing in additionalProcessings.OfType<IConvertPostProcessing<TSourceClass, TTargetClass>>())
-            {
-                addProcessing.DoPostProcessing(source, target);
-            }
+            addProcessing.DoPostProcessing(source, target);
         }
+    }
 
-        /// <inheritdoc/>
-        public bool ContinueConvertProcess<TSourceClass, TTargetClass>(
-            TSourceClass source,
-            ICollection<IBaseAdditionalProcessing> additionalProcessings)
-            where TSourceClass : class
-            where TTargetClass : class
-        {
-            source.NotNull(nameof(source));
-            additionalProcessings.NotNull(nameof(additionalProcessings));
+    /// <inheritdoc/>
+    public bool ContinueConvertProcess<TSourceClass, TTargetClass>(
+        TSourceClass source,
+        ICollection<IBaseAdditionalProcessing> additionalProcessings)
+        where TSourceClass : class
+        where TTargetClass : class
+    {
+        source.NotNull(nameof(source));
+        additionalProcessings.NotNull(nameof(additionalProcessings));
 
-            var interceptors = additionalProcessings.OfType<IConvertInterception<TSourceClass, TTargetClass>>();
-            return !interceptors.Any() || interceptors.Any(x => x.CallConverter(source));
-        }
+        var interceptors = additionalProcessings.OfType<IConvertInterception<TSourceClass, TTargetClass>>();
+        return !interceptors.Any() || interceptors.Any(x => x.CallConverter(source));
     }
 }

@@ -1,115 +1,114 @@
-namespace BBT.StructureTools.Tests.Compare
+namespace BBT.StructureTools.Tests.Compare;
+
+using System;
+using System.Collections.Generic;
+using BBT.StructureTools.Compare;
+using BBT.StructureTools.Compare.Exclusions;
+using BBT.StructureTools.Compare.Helper;
+using BBT.StructureTools.Tests.Compare.Intention;
+using BBT.StructureTools.Tests.TestTools;
+using Ninject;
+using Shouldly;
+using Xunit;
+
+public class ComparerWithValueAttributeTests
 {
-    using System;
-    using System.Collections.Generic;
-    using BBT.StructureTools.Compare;
-    using BBT.StructureTools.Compare.Exclusions;
-    using BBT.StructureTools.Compare.Helper;
-    using BBT.StructureTools.Tests.Compare.Intention;
-    using BBT.StructureTools.Tests.TestTools;
-    using Ninject;
-    using Shouldly;
-    using Xunit;
+    private readonly IComparer<TestClass, ITestCompareIntention> testCandidate;
 
-    public class ComparerWithValueAttributeTests
+    public ComparerWithValueAttributeTests()
     {
-        private readonly IComparer<TestClass, ITestCompareIntention> testCandidate;
+        var kernel = TestIocContainer.Initialize();
 
-        public ComparerWithValueAttributeTests()
+        kernel.Bind<ICompareRegistrations<TestClass, ITestCompareIntention>>().To<TestClassCompareRegistrations>();
+
+        this.testCandidate = kernel.Get<IComparer<TestClass, ITestCompareIntention>>();
+    }
+
+    [Fact]
+    public void Equals_WhenSameInstance_MustReturnTrue()
+    {
+        // Arrange
+        var testClass = new TestClass { Value1 = 45 };
+
+        // Act
+        var result = this.testCandidate.Equals(testClass, testClass);
+
+        // Assert
+        result.ShouldBeTrue();
+    }
+
+    [Fact]
+    public void Equals_WhenAttributeValuesEqual_MustReturnTrue()
+    {
+        // Arrange
+        var testClassA = new TestClass { Value1 = 45 };
+        var testClassB = new TestClass { Value1 = 45 };
+
+        // Act
+        var result = this.testCandidate.Equals(testClassA, testClassB);
+
+        // Assert
+        result.ShouldBeTrue();
+    }
+
+    [Fact]
+    public void Equals_WhenAttributeValuesNotEqual_MustReturnFalse()
+    {
+        // Arrange
+        var testClassA = new TestClass { Value1 = 45 };
+        var testClassB = new TestClass { Value1 = 44 };
+
+        // Act
+        var result = this.testCandidate.Equals(testClassA, testClassB);
+
+        // Assert
+        result.ShouldBeFalse();
+    }
+
+    [Fact]
+    public void Equals_WhenAttributeValuesNotEqualButNotRegistered_MustReturnTrue()
+    {
+        // Arrange
+        var testClassA = new TestClass { Value2 = 45 };
+        var testClassB = new TestClass { Value2 = 44 };
+
+        // Act
+        var result = this.testCandidate.Equals(testClassA, testClassB);
+
+        // Assert
+        result.ShouldBeTrue();
+    }
+
+    [Fact]
+    public void Equals_WhenAttributeValuesNotEqualButExcluded_MustReturnTrue()
+    {
+        // Arrange
+        var testClassA = new TestClass { Value1 = 45 };
+        var testClassB = new TestClass { Value1 = 44 };
+        var comparerExclusions = new List<IComparerExclusion> { new PropertyComparerExclusion<TestClass>(x => x.Value1) };
+
+        // Act
+        var result = this.testCandidate.Equals(testClassA, testClassB, Array.Empty<IBaseAdditionalProcessing>(), comparerExclusions);
+
+        // Assert
+        result.ShouldBeTrue();
+    }
+
+    private class TestClass
+    {
+        public int Value1 { get; set; }
+
+        public int Value2 { get; set; }
+    }
+
+    private class TestClassCompareRegistrations : ICompareRegistrations<TestClass, ITestCompareIntention>
+    {
+        public void DoRegistrations(IEqualityComparerHelperRegistration<TestClass> registrations)
         {
-            var kernel = TestIocContainer.Initialize();
+            registrations.ShouldNotBeNull();
 
-            kernel.Bind<ICompareRegistrations<TestClass, ITestCompareIntention>>().To<TestClassCompareRegistrations>();
-
-            this.testCandidate = kernel.Get<IComparer<TestClass, ITestCompareIntention>>();
-        }
-
-        [Fact]
-        public void Equals_WhenSameInstance_MustReturnTrue()
-        {
-            // Arrange
-            var testClass = new TestClass { Value1 = 45 };
-
-            // Act
-            var result = this.testCandidate.Equals(testClass, testClass);
-
-            // Assert
-            result.ShouldBeTrue();
-        }
-
-        [Fact]
-        public void Equals_WhenAttributeValuesEqual_MustReturnTrue()
-        {
-            // Arrange
-            var testClassA = new TestClass { Value1 = 45 };
-            var testClassB = new TestClass { Value1 = 45 };
-
-            // Act
-            var result = this.testCandidate.Equals(testClassA, testClassB);
-
-            // Assert
-            result.ShouldBeTrue();
-        }
-
-        [Fact]
-        public void Equals_WhenAttributeValuesNotEqual_MustReturnFalse()
-        {
-            // Arrange
-            var testClassA = new TestClass { Value1 = 45 };
-            var testClassB = new TestClass { Value1 = 44 };
-
-            // Act
-            var result = this.testCandidate.Equals(testClassA, testClassB);
-
-            // Assert
-            result.ShouldBeFalse();
-        }
-
-        [Fact]
-        public void Equals_WhenAttributeValuesNotEqualButNotRegistered_MustReturnTrue()
-        {
-            // Arrange
-            var testClassA = new TestClass { Value2 = 45 };
-            var testClassB = new TestClass { Value2 = 44 };
-
-            // Act
-            var result = this.testCandidate.Equals(testClassA, testClassB);
-
-            // Assert
-            result.ShouldBeTrue();
-        }
-
-        [Fact]
-        public void Equals_WhenAttributeValuesNotEqualButExcluded_MustReturnTrue()
-        {
-            // Arrange
-            var testClassA = new TestClass { Value1 = 45 };
-            var testClassB = new TestClass { Value1 = 44 };
-            var comparerExclusions = new List<IComparerExclusion> { new PropertyComparerExclusion<TestClass>(x => x.Value1) };
-
-            // Act
-            var result = this.testCandidate.Equals(testClassA, testClassB, Array.Empty<IBaseAdditionalProcessing>(), comparerExclusions);
-
-            // Assert
-            result.ShouldBeTrue();
-        }
-
-        private class TestClass
-        {
-            public int Value1 { get; set; }
-
-            public int Value2 { get; set; }
-        }
-
-        private class TestClassCompareRegistrations : ICompareRegistrations<TestClass, ITestCompareIntention>
-        {
-            public void DoRegistrations(IEqualityComparerHelperRegistration<TestClass> registrations)
-            {
-                registrations.ShouldNotBeNull();
-
-                registrations
-                    .RegisterAttribute(x => x.Value1);
-            }
+            registrations
+                .RegisterAttribute(x => x.Value1);
         }
     }
 }

@@ -1,39 +1,38 @@
-namespace BBT.StructureTools.Tests.TestTools.IoC
+namespace BBT.StructureTools.Tests.TestTools.IoC;
+
+using System;
+using System.Collections.Generic;
+using BBT.StructureTools.Initialization;
+using Ninject;
+using Shouldly;
+
+/// <summary>
+/// A <see cref="IIocResolver"/> using Ninject to be
+/// used within automated tests.
+/// </summary>
+public class NinjectResolver : IIocResolver
 {
-    using System;
-    using System.Collections.Generic;
-    using BBT.StructureTools.Initialization;
-    using Ninject;
-    using Shouldly;
+    private readonly IKernel kernel;
 
-    /// <summary>
-    /// A <see cref="IIocResolver"/> using Ninject to be
-    /// used within automated tests.
-    /// </summary>
-    public class NinjectResolver : IIocResolver
+    public NinjectResolver(IKernel kernel)
     {
-        private readonly IKernel kernel;
+        kernel.ShouldNotBeNull();
 
-        public NinjectResolver(IKernel kernel)
-        {
-            kernel.ShouldNotBeNull();
+        this.kernel = kernel;
+    }
 
-            this.kernel = kernel;
-        }
+    public IEnumerable<TService> GetAllInstances<TService>()
+    {
+        return this.kernel.GetAll<TService>();
+    }
 
-        public IEnumerable<TService> GetAllInstances<TService>()
-        {
-            return this.kernel.GetAll<TService>();
-        }
+    public TService GetInstance<TService>()
+    {
+        return this.kernel.Get<TService>();
+    }
 
-        public TService GetInstance<TService>()
-        {
-            return this.kernel.Get<TService>();
-        }
-
-        public object GetInstance(Type serviceType)
-        {
-            return this.kernel.Get(serviceType);
-        }
+    public object GetInstance(Type serviceType)
+    {
+        return this.kernel.Get(serviceType);
     }
 }

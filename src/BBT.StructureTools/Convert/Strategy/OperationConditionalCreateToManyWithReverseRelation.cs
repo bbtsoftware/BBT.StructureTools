@@ -7,74 +7,73 @@ using BBT.StructureTools.Convert;
 using BBT.StructureTools.Extension;
 using BBT.StructureTools.Strategy;
 
-namespace BBT.StructureTools.Convert.Strategy
+namespace BBT.StructureTools.Convert.Strategy;
+
+/// <inheritdoc/>
+internal class OperationConditionalCreateToManyWithReverseRelation<TSource, TTarget, TBaseSource, TBaseTarget, TIntention>
+    : IOperationConditionalCreateToManyWithReverseRelation<TSource, TTarget, TBaseSource, TBaseTarget, TIntention>
+        where TSource : class
+        where TTarget : class
+        where TBaseSource : class
+        where TBaseTarget : class
+        where TIntention : IBaseConvertIntention
 {
-    /// <inheritdoc/>
-    internal class OperationConditionalCreateToManyWithReverseRelation<TSource, TTarget, TBaseSource, TBaseTarget, TIntention>
-        : IOperationConditionalCreateToManyWithReverseRelation<TSource, TTarget, TBaseSource, TBaseTarget, TIntention>
-            where TSource : class
-            where TTarget : class
-            where TBaseSource : class
-            where TBaseTarget : class
-            where TIntention : IBaseConvertIntention
+    private readonly IConvertStrategyProvider<TBaseSource, TBaseTarget, TIntention> convertStrategyProvider;
+    private readonly IGenericStrategyProvider<ICreateByBaseAsCriterionStrategy<TBaseSource, TBaseTarget>, TBaseSource> createInstanceStrategyProvider;
+
+    private Func<TSource, IEnumerable<TBaseSource>> source;
+    private Expression<Func<TTarget, ICollection<TBaseTarget>>> targetParentExpression;
+    private Expression<Func<TBaseTarget, TTarget>> reverseRelationOnTarget;
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="OperationConditionalCreateToManyWithReverseRelation{TSource, TTarget, TBaseSource, TBaseTarget, TIntention}"/> class.
+    /// </summary>
+    public OperationConditionalCreateToManyWithReverseRelation(
+        IConvertStrategyProvider<TBaseSource, TBaseTarget, TIntention> convertStrategyProvider,
+        IGenericStrategyProvider<ICreateByBaseAsCriterionStrategy<TBaseSource, TBaseTarget>, TBaseSource> createInstanceStrategyProvider)
     {
-        private readonly IConvertStrategyProvider<TBaseSource, TBaseTarget, TIntention> convertStrategyProvider;
-        private readonly IGenericStrategyProvider<ICreateByBaseAsCriterionStrategy<TBaseSource, TBaseTarget>, TBaseSource> createInstanceStrategyProvider;
+        convertStrategyProvider.NotNull(nameof(convertStrategyProvider));
+        createInstanceStrategyProvider.NotNull(nameof(createInstanceStrategyProvider));
 
-        private Func<TSource, IEnumerable<TBaseSource>> source;
-        private Expression<Func<TTarget, ICollection<TBaseTarget>>> targetParentExpression;
-        private Expression<Func<TBaseTarget, TTarget>> reverseRelationOnTarget;
+        this.convertStrategyProvider = convertStrategyProvider;
+        this.createInstanceStrategyProvider = createInstanceStrategyProvider;
+    }
 
-        /// <summary>
-        /// Initializes a new instance of the <see cref="OperationConditionalCreateToManyWithReverseRelation{TSource, TTarget, TBaseSource, TBaseTarget, TIntention}"/> class.
-        /// </summary>
-        public OperationConditionalCreateToManyWithReverseRelation(
-            IConvertStrategyProvider<TBaseSource, TBaseTarget, TIntention> convertStrategyProvider,
-            IGenericStrategyProvider<ICreateByBaseAsCriterionStrategy<TBaseSource, TBaseTarget>, TBaseSource> createInstanceStrategyProvider)
+    /// <inheritdoc/>
+    public void Execute(TSource source, TTarget target, ICollection<IBaseAdditionalProcessing> additionalProcessings)
+    {
+        var sourceChildren = this.source.Invoke(source);
+        var childTargets = new List<TBaseTarget>();
+        foreach (var sourceChildElement in sourceChildren)
         {
-            convertStrategyProvider.NotNull(nameof(convertStrategyProvider));
-            createInstanceStrategyProvider.NotNull(nameof(createInstanceStrategyProvider));
+            var instanceCreationStrategy = this.createInstanceStrategyProvider.GetStrategy(sourceChildElement);
+            var childTarget = instanceCreationStrategy.CreateInstance();
 
-            this.convertStrategyProvider = convertStrategyProvider;
-            this.createInstanceStrategyProvider = createInstanceStrategyProvider;
+            var strategy = this.convertStrategyProvider.GetConvertStrategyFromSource(sourceChildElement);
+            strategy.Convert(sourceChildElement, childTarget, additionalProcessings);
+
+            // set reverse relation
+            childTarget.SetPropertyValue(this.reverseRelationOnTarget, target);
+            childTargets.Add(childTarget);
         }
 
-        /// <inheritdoc/>
-        public void Execute(TSource source, TTarget target, ICollection<IBaseAdditionalProcessing> additionalProcessings)
-        {
-            var sourceChildren = this.source.Invoke(source);
-            var childTargets = new List<TBaseTarget>();
-            foreach (var sourceChildElement in sourceChildren)
-            {
-                var instanceCreationStrategy = this.createInstanceStrategyProvider.GetStrategy(sourceChildElement);
-                var childTarget = instanceCreationStrategy.CreateInstance();
+        target.AddRangeFilterNullValues(
+            this.targetParentExpression,
+            childTargets);
+    }
 
-                var strategy = this.convertStrategyProvider.GetConvertStrategyFromSource(sourceChildElement);
-                strategy.Convert(sourceChildElement, childTarget, additionalProcessings);
+    /// <inheritdoc/>
+    public void Initialize(
+        Func<TSource, IEnumerable<TBaseSource>> source,
+        Expression<Func<TTarget, ICollection<TBaseTarget>>> targetParent,
+        Expression<Func<TBaseTarget, TTarget>> reverseRelationOnTarget)
+    {
+        source.NotNull(nameof(source));
+        targetParent.NotNull(nameof(targetParent));
+        reverseRelationOnTarget.NotNull(nameof(reverseRelationOnTarget));
 
-                // set reverse relation
-                childTarget.SetPropertyValue(this.reverseRelationOnTarget, target);
-                childTargets.Add(childTarget);
-            }
-
-            target.AddRangeFilterNullValues(
-                this.targetParentExpression,
-                childTargets);
-        }
-
-        /// <inheritdoc/>
-        public void Initialize(
-            Func<TSource, IEnumerable<TBaseSource>> source,
-            Expression<Func<TTarget, ICollection<TBaseTarget>>> targetParent,
-            Expression<Func<TBaseTarget, TTarget>> reverseRelationOnTarget)
-        {
-            source.NotNull(nameof(source));
-            targetParent.NotNull(nameof(targetParent));
-            reverseRelationOnTarget.NotNull(nameof(reverseRelationOnTarget));
-
-            this.source = source;
-            this.targetParentExpression = targetParent;
-            this.reverseRelationOnTarget = reverseRelationOnTarget;
-        }
+        this.source = source;
+        this.targetParentExpression = targetParent;
+        this.reverseRelationOnTarget = reverseRelationOnTarget;
     }
 }

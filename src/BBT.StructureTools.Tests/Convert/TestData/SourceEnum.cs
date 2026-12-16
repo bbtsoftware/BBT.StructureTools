@@ -1,20 +1,19 @@
 ﻿// Copyright © BBT Software AG. All rights reserved.
 
-namespace BBT.StructureTools.Tests.Convert.TestData
+namespace BBT.StructureTools.Tests.Convert.TestData;
+
+/// <summary>
+/// Test data for convert tests.
+/// </summary>
+public enum SourceEnum
 {
     /// <summary>
-    /// Test data for convert tests.
+    /// Value1.
     /// </summary>
-    public enum SourceEnum
-    {
-        /// <summary>
-        /// Value1.
-        /// </summary>
-        Value1 = 1,
+    Value1 = 1,
 
-        /// <summary>
-        /// Value2.
-        /// </summary>
-        Value2 = 2,
-    }
+    /// <summary>
+    /// Value2.
+    /// </summary>
+    Value2 = 2,
 }

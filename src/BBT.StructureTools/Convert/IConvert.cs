@@ -1,24 +1,23 @@
 ﻿using System.Collections.Generic;
 
-namespace BBT.StructureTools.Convert
+namespace BBT.StructureTools.Convert;
+
+/// <summary>
+/// Interface to convert from a source model to a target model.
+/// </summary>
+/// <typeparam name="TSourceClass">Type of source class.</typeparam>
+/// <typeparam name="TTargetClass">Type of target class.</typeparam>
+/// <typeparam name="TConvertIntention">Type of convert intention.</typeparam>
+public interface IConvert<in TSourceClass, in TTargetClass, TConvertIntention>
+    where TSourceClass : class
+    where TTargetClass : class
+    where TConvertIntention : IBaseConvertIntention
 {
     /// <summary>
-    /// Interface to convert from a source model to a target model.
+    /// Do the convert.
     /// </summary>
-    /// <typeparam name="TSourceClass">Type of source class.</typeparam>
-    /// <typeparam name="TTargetClass">Type of target class.</typeparam>
-    /// <typeparam name="TConvertIntention">Type of convert intention.</typeparam>
-    public interface IConvert<in TSourceClass, in TTargetClass, TConvertIntention>
-        where TSourceClass : class
-        where TTargetClass : class
-        where TConvertIntention : IBaseConvertIntention
-    {
-        /// <summary>
-        /// Do the convert.
-        /// </summary>
-        void Convert(
-            TSourceClass source,
-            TTargetClass target,
-            ICollection<IBaseAdditionalProcessing> additionalProcessings);
-    }
+    void Convert(
+        TSourceClass source,
+        TTargetClass target,
+        ICollection<IBaseAdditionalProcessing> additionalProcessings);
 }

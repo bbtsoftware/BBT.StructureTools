@@ -1,21 +1,20 @@
 ﻿using System.Collections.ObjectModel;
 
-namespace BBT.StructureTools.Copy.Operation
+namespace BBT.StructureTools.Copy.Operation;
+
+/// <summary>
+/// A Copy operation which adds post processing operations which are executed at the end of the
+/// copy process.
+/// </summary>
+/// <typeparam name="T">
+/// Type of the object being copied.
+/// </typeparam>
+internal interface ICopyOperationPostProcessing<in T> : ICopyOperation<T>
+    where T : class
 {
     /// <summary>
-    /// A Copy operation which adds post processing operations which are executed at the end of the
-    /// copy process.
+    /// Initializes the operation with a list of <see cref="IBaseAdditionalProcessing"/>.
+    /// List can be empty, but must not be null.
     /// </summary>
-    /// <typeparam name="T">
-    /// Type of the object being copied.
-    /// </typeparam>
-    internal interface ICopyOperationPostProcessing<in T> : ICopyOperation<T>
-        where T : class
-    {
-        /// <summary>
-        /// Initializes the operation with a list of <see cref="IBaseAdditionalProcessing"/>.
-        /// List can be empty, but must not be null.
-        /// </summary>
-        void Initialize(Collection<IBaseAdditionalProcessing> additionalProcessings);
-    }
+    void Initialize(Collection<IBaseAdditionalProcessing> additionalProcessings);
 }

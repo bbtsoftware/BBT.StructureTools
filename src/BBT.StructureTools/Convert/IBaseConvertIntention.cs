@@ -1,9 +1,8 @@
-﻿namespace BBT.StructureTools.Convert
+﻿namespace BBT.StructureTools.Convert;
+
+/// <summary>
+/// Base convert intention. This is just a marker interface to set generic constraints.
+/// </summary>
+public interface IBaseConvertIntention
 {
-    /// <summary>
-    /// Base convert intention. This is just a marker interface to set generic constraints.
-    /// </summary>
-    public interface IBaseConvertIntention
-    {
-    }
 }

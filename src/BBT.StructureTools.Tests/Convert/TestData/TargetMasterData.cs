@@ -1,22 +1,21 @@
 ﻿// Copyright © BBT Software AG. All rights reserved.
 
-namespace BBT.StructureTools.Tests.Convert.TestData
+namespace BBT.StructureTools.Tests.Convert.TestData;
+
+using System;
+
+/// <summary>
+/// Test data for convert tests.
+/// </summary>
+public class TargetMasterData
 {
-    using System;
+    /// <summary>
+    /// Gets or sets the Id.
+    /// </summary>
+    public Guid OriginId { get; set; }
 
     /// <summary>
-    /// Test data for convert tests.
+    /// Gets or sets a value indicating whether IsDefault.
     /// </summary>
-    public class TargetMasterData
-    {
-        /// <summary>
-        /// Gets or sets the Id.
-        /// </summary>
-        public Guid OriginId { get; set; }
-
-        /// <summary>
-        /// Gets or sets a value indicating whether IsDefault.
-        /// </summary>
-        public bool IsDefault { get; set; }
-    }
+    public bool IsDefault { get; set; }
 }
