@@ -1,116 +1,115 @@
-namespace BBT.StructureTools.Tests.Copy
+namespace BBT.StructureTools.Tests.Copy;
+
+using System.Collections.Generic;
+using BBT.StructureTools.Copy;
+using BBT.StructureTools.Copy.Helper;
+using BBT.StructureTools.Copy.Processing;
+using BBT.StructureTools.Tests.TestTools;
+using Ninject;
+using Shouldly;
+using Xunit;
+
+public class CopyOperationSubCopyIntTests
 {
-    using System.Collections.Generic;
-    using BBT.StructureTools.Copy;
-    using BBT.StructureTools.Copy.Helper;
-    using BBT.StructureTools.Copy.Processing;
-    using BBT.StructureTools.Tests.TestTools;
-    using Ninject;
-    using Shouldly;
-    using Xunit;
+    private readonly ICopy<TestClassChild> testCandidate;
 
-    public class CopyOperationSubCopyIntTests
+    public CopyOperationSubCopyIntTests()
     {
-        private readonly ICopy<TestClassChild> testCandidate;
+        var kernel = TestIocContainer.Initialize();
 
-        public CopyOperationSubCopyIntTests()
+        kernel.Bind<ICopyRegistrations<TestClassChild>>().To<TestClassChildCopyRegistrations>();
+        kernel.Bind<ICopyRegistrations<TestClassParent>>().To<TestClassParentCopyRegistrations>();
+
+        this.testCandidate = kernel.Get<ICopy<TestClassChild>>();
+    }
+
+    /// <summary>
+    /// Tests ICopy.Copy.
+    /// </summary>
+    [Fact]
+    public void Copy_WhenAttributeRegistered_MustCopyAttribute()
+    {
+        // Arrange
+        var source = new TestClassChild { Value1 = 45 };
+        var target = new TestClassChild();
+
+        // Act
+        this.testCandidate.Copy(source, target, new List<IBaseAdditionalProcessing>());
+
+        // Assert
+        target.Value1.ShouldBe(45);
+    }
+
+    /// <summary>
+    /// Tests ICopy.Copy.
+    /// </summary>
+    [Fact]
+    public void Copy_WhenAttributeNotRegistered_MustNotCopyAttribute()
+    {
+        // Arrange
+        var source = new TestClassChild { Value2 = 45 };
+        var target = new TestClassChild { Value2 = 35 };
+
+        // Act
+        this.testCandidate.Copy(source, target, new List<IBaseAdditionalProcessing>());
+
+        // Assert
+        target.Value2.ShouldBe(35);
+    }
+
+    /// <summary>
+    /// Tests ICopy.Copy.
+    /// </summary>
+    [Fact]
+    public void Copy_MustExecuteAdditionalProcessings()
+    {
+        // Arrange
+        var source = new TestClassChild();
+        var target = new TestClassChild();
+        var additionalProcessings = new List<IBaseAdditionalProcessing>
         {
-            var kernel = TestIocContainer.Initialize();
+            new GenericCopyPostProcessing<TestClassParent>((sourceX, targetX) => { target.Value1 = 27; }),
+            new GenericCopyPostProcessing<TestClassParent>((sourceX, targetX) => { target.Value2 = 39; }),
+        };
 
-            kernel.Bind<ICopyRegistrations<TestClassChild>>().To<TestClassChildCopyRegistrations>();
-            kernel.Bind<ICopyRegistrations<TestClassParent>>().To<TestClassParentCopyRegistrations>();
+        // Act
+        this.testCandidate.Copy(source, target, additionalProcessings);
 
-            this.testCandidate = kernel.Get<ICopy<TestClassChild>>();
+        // Assert
+        target.Value1.ShouldBe(27);
+        target.Value2.ShouldBe(39);
+    }
+
+    private class TestClassChild : TestClassParent
+    {
+    }
+
+    private class TestClassParent
+    {
+        public int Value1 { get; set; }
+
+        public int Value2 { get; set; }
+    }
+
+    private class TestClassChildCopyRegistrations : ICopyRegistrations<TestClassChild>
+    {
+        public void DoRegistrations(ICopyHelperRegistration<TestClassChild> registrations)
+        {
+            registrations.ShouldNotBeNull();
+
+            registrations
+                .RegisterSubCopy<ICopy<TestClassParent>>();
         }
+    }
 
-        /// <summary>
-        /// Tests ICopy.Copy.
-        /// </summary>
-        [Fact]
-        public void Copy_WhenAttributeRegistered_MustCopyAttribute()
+    private class TestClassParentCopyRegistrations : ICopyRegistrations<TestClassParent>
+    {
+        public void DoRegistrations(ICopyHelperRegistration<TestClassParent> registrations)
         {
-            // Arrange
-            var source = new TestClassChild { Value1 = 45 };
-            var target = new TestClassChild();
+            registrations.ShouldNotBeNull();
 
-            // Act
-            this.testCandidate.Copy(source, target, new List<IBaseAdditionalProcessing>());
-
-            // Assert
-            target.Value1.ShouldBe(45);
-        }
-
-        /// <summary>
-        /// Tests ICopy.Copy.
-        /// </summary>
-        [Fact]
-        public void Copy_WhenAttributeNotRegistered_MustNotCopyAttribute()
-        {
-            // Arrange
-            var source = new TestClassChild { Value2 = 45 };
-            var target = new TestClassChild { Value2 = 35 };
-
-            // Act
-            this.testCandidate.Copy(source, target, new List<IBaseAdditionalProcessing>());
-
-            // Assert
-            target.Value2.ShouldBe(35);
-        }
-
-        /// <summary>
-        /// Tests ICopy.Copy.
-        /// </summary>
-        [Fact]
-        public void Copy_MustExecuteAdditionalProcessings()
-        {
-            // Arrange
-            var source = new TestClassChild();
-            var target = new TestClassChild();
-            var additionalProcessings = new List<IBaseAdditionalProcessing>
-            {
-                new GenericCopyPostProcessing<TestClassParent>((sourceX, targetX) => { target.Value1 = 27; }),
-                new GenericCopyPostProcessing<TestClassParent>((sourceX, targetX) => { target.Value2 = 39; }),
-            };
-
-            // Act
-            this.testCandidate.Copy(source, target, additionalProcessings);
-
-            // Assert
-            target.Value1.ShouldBe(27);
-            target.Value2.ShouldBe(39);
-        }
-
-        private class TestClassChild : TestClassParent
-        {
-        }
-
-        private class TestClassParent
-        {
-            public int Value1 { get; set; }
-
-            public int Value2 { get; set; }
-        }
-
-        private class TestClassChildCopyRegistrations : ICopyRegistrations<TestClassChild>
-        {
-            public void DoRegistrations(ICopyHelperRegistration<TestClassChild> registrations)
-            {
-                registrations.ShouldNotBeNull();
-
-                registrations
-                    .RegisterSubCopy<ICopy<TestClassParent>>();
-            }
-        }
-
-        private class TestClassParentCopyRegistrations : ICopyRegistrations<TestClassParent>
-        {
-            public void DoRegistrations(ICopyHelperRegistration<TestClassParent> registrations)
-            {
-                registrations.ShouldNotBeNull();
-
-                registrations
-                    .RegisterAttribute(x => x.Value1);
-            }
+            registrations
+                .RegisterAttribute(x => x.Value1);
         }
     }
 }

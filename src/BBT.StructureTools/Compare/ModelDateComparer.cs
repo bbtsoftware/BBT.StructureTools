@@ -2,45 +2,44 @@
 using System.Collections.Generic;
 using BBT.StructureTools.Extension;
 
-namespace BBT.StructureTools.Compare
+namespace BBT.StructureTools.Compare;
+
+/// <summary>
+/// Compares and sorts two objects according to the delegate provided.
+/// </summary>
+/// <typeparam name="TModel">The type of the objects which shall be sorted.</typeparam>
+public class ModelDateComparer<TModel> : IComparer<TModel>
+    where TModel : class
 {
+    private readonly Func<TModel, DateTime> sortOrderDelegate;
+
     /// <summary>
-    /// Compares and sorts two objects according to the delegate provided.
+    /// Initializes a new instance of the <see cref="ModelDateComparer{TModel}"/> class.
     /// </summary>
-    /// <typeparam name="TModel">The type of the objects which shall be sorted.</typeparam>
-    public class ModelDateComparer<TModel> : IComparer<TModel>
-        where TModel : class
+    public ModelDateComparer(Func<TModel, DateTime> sortOrderDelegate)
     {
-        private readonly Func<TModel, DateTime> sortOrderDelegate;
+        sortOrderDelegate.NotNull(nameof(sortOrderDelegate));
 
-        /// <summary>
-        /// Initializes a new instance of the <see cref="ModelDateComparer{TModel}"/> class.
-        /// </summary>
-        public ModelDateComparer(Func<TModel, DateTime> sortOrderDelegate)
+        this.sortOrderDelegate = sortOrderDelegate;
+    }
+
+    /// <inheritdoc/>
+    public int Compare(TModel modelA, TModel modelB)
+    {
+        if (modelA == null)
         {
-            sortOrderDelegate.NotNull(nameof(sortOrderDelegate));
-
-            this.sortOrderDelegate = sortOrderDelegate;
+            return -1;
         }
 
-        /// <inheritdoc/>
-        public int Compare(TModel modelA, TModel modelB)
+        if (modelB == null)
         {
-            if (modelA == null)
-            {
-                return -1;
-            }
-
-            if (modelB == null)
-            {
-                return +1;
-            }
-
-            var firstSortCriterion = this.sortOrderDelegate.Invoke(modelA);
-            var secondSortCriterion = this.sortOrderDelegate.Invoke(modelB);
-            var compare = firstSortCriterion.CompareTo(secondSortCriterion);
-
-            return compare;
+            return +1;
         }
+
+        var firstSortCriterion = this.sortOrderDelegate.Invoke(modelA);
+        var secondSortCriterion = this.sortOrderDelegate.Invoke(modelB);
+        var compare = firstSortCriterion.CompareTo(secondSortCriterion);
+
+        return compare;
     }
 }

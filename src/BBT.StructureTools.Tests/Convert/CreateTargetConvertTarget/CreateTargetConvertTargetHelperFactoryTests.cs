@@ -1,49 +1,48 @@
-namespace BBT.StructureTools.Tests.Convert
+namespace BBT.StructureTools.Tests.Convert;
+
+using BBT.StructureTools.Convert;
+using BBT.StructureTools.Extensions.Convert;
+using BBT.StructureTools.Tests.Convert.Registrations;
+using BBT.StructureTools.Tests.Convert.TestData;
+using BBT.StructureTools.Tests.TestTools;
+using Ninject;
+using Shouldly;
+using Xunit;
+
+public class CreateTargetConvertTargetHelperFactoryTests
 {
-    using BBT.StructureTools.Convert;
-    using BBT.StructureTools.Extensions.Convert;
-    using BBT.StructureTools.Tests.Convert.Registrations;
-    using BBT.StructureTools.Tests.Convert.TestData;
-    using BBT.StructureTools.Tests.TestTools;
-    using Ninject;
-    using Shouldly;
-    using Xunit;
+    private static IKernel container;
 
-    public class CreateTargetConvertTargetHelperFactoryTests
+    public CreateTargetConvertTargetHelperFactoryTests()
     {
-        private static IKernel container;
+        container = TestIocContainer.Initialize();
+    }
 
-        public CreateTargetConvertTargetHelperFactoryTests()
-        {
-            container = TestIocContainer.Initialize();
-        }
+    [Fact]
+    public void GetConvertHelper_NoReverseRelation_GetsExpectedTypes()
+    {
+        container.Bind<IConvertRegistrations<SourceTreeLeaf, TargetTreeLeaf, IForTest>>().To<CopyLeafAttributeRegistrations>();
+        container.Bind(typeof(ICreateTargetConvertTargetHelperFactory<,,>)).To(typeof(CreateTargetConvertTargetHelperFactory<,,>));
+        container.Bind(typeof(ICreateTargetConvertTargetHelper<,,>)).To(typeof(CreateTargetConvertTargetHelper<,,>));
 
-        [Fact]
-        public void GetConvertHelper_NoReverseRelation_GetsExpectedTypes()
-        {
-            container.Bind<IConvertRegistrations<SourceTreeLeaf, TargetTreeLeaf, IForTest>>().To<CopyLeafAttributeRegistrations>();
-            container.Bind(typeof(ICreateTargetConvertTargetHelperFactory<,,>)).To(typeof(CreateTargetConvertTargetHelperFactory<,,>));
-            container.Bind(typeof(ICreateTargetConvertTargetHelper<,,>)).To(typeof(CreateTargetConvertTargetHelper<,,>));
+        var testCandidate = container.Get<ICreateTargetConvertTargetHelperFactory<SourceTreeLeaf, TargetTreeLeaf, IForTest>>();
+        var helper = testCandidate.GetConvertHelper();
 
-            var testCandidate = container.Get<ICreateTargetConvertTargetHelperFactory<SourceTreeLeaf, TargetTreeLeaf, IForTest>>();
-            var helper = testCandidate.GetConvertHelper();
+        testCandidate.ShouldBeOfType<CreateTargetConvertTargetHelperFactory<SourceTreeLeaf, TargetTreeLeaf, IForTest>>();
+        helper.ShouldBeOfType<CreateTargetConvertTargetHelper<SourceTreeLeaf, TargetTreeLeaf, IForTest>>();
+    }
 
-            testCandidate.ShouldBeOfType<CreateTargetConvertTargetHelperFactory<SourceTreeLeaf, TargetTreeLeaf, IForTest>>();
-            helper.ShouldBeOfType<CreateTargetConvertTargetHelper<SourceTreeLeaf, TargetTreeLeaf, IForTest>>();
-        }
+    [Fact]
+    public void GetConvertHelper_WithReverseRelation_GetsExpectedTypes()
+    {
+        container.Bind<IConvertRegistrations<SourceTreeLeaf, TargetTreeLeaf, IForTest>>().To<CopyLeafAttributeRegistrations>();
+        container.Bind(typeof(ICreateTargetConvertTargetHelperFactory<,,>)).To(typeof(CreateTargetConvertTargetHelperFactory<,,>));
+        container.Bind(typeof(ICreateTargetConvertTargetHelper<,,,>)).To(typeof(CreateTargetConvertTargetHelper<,,,>));
 
-        [Fact]
-        public void GetConvertHelper_WithReverseRelation_GetsExpectedTypes()
-        {
-            container.Bind<IConvertRegistrations<SourceTreeLeaf, TargetTreeLeaf, IForTest>>().To<CopyLeafAttributeRegistrations>();
-            container.Bind(typeof(ICreateTargetConvertTargetHelperFactory<,,>)).To(typeof(CreateTargetConvertTargetHelperFactory<,,>));
-            container.Bind(typeof(ICreateTargetConvertTargetHelper<,,,>)).To(typeof(CreateTargetConvertTargetHelper<,,,>));
+        var testCandidate = container.Get<ICreateTargetConvertTargetHelperFactory<SourceTreeLeaf, TargetTreeLeaf, IForTest>>();
+        var helper = testCandidate.GetConvertHelper(x => x.TargetTree);
 
-            var testCandidate = container.Get<ICreateTargetConvertTargetHelperFactory<SourceTreeLeaf, TargetTreeLeaf, IForTest>>();
-            var helper = testCandidate.GetConvertHelper(x => x.TargetTree);
-
-            testCandidate.ShouldBeOfType<CreateTargetConvertTargetHelperFactory<SourceTreeLeaf, TargetTreeLeaf, IForTest>>();
-            helper.ShouldBeOfType<CreateTargetConvertTargetHelper<SourceTreeLeaf, TargetTreeLeaf, TargetTree, IForTest>>();
-        }
+        testCandidate.ShouldBeOfType<CreateTargetConvertTargetHelperFactory<SourceTreeLeaf, TargetTreeLeaf, IForTest>>();
+        helper.ShouldBeOfType<CreateTargetConvertTargetHelper<SourceTreeLeaf, TargetTreeLeaf, TargetTree, IForTest>>();
     }
 }

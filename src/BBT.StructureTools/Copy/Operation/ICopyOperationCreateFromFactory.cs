@@ -1,24 +1,23 @@
 ﻿using System;
 using System.Linq.Expressions;
 
-namespace BBT.StructureTools.Copy.Operation
+namespace BBT.StructureTools.Copy.Operation;
+
+/// <summary>
+/// A helper strategy used to copy attributes where the value is retrieved from a factory
+/// and retrieved during the copy process.
+/// </summary>
+/// <typeparam name="T">type to copy of the attribute.</typeparam>
+/// <typeparam name="TValue">Type of the attribute being inline processed / "copied".</typeparam>
+/// <typeparam name="TAttributeValueFactory">interface type of the attribute value factory.</typeparam>
+internal interface ICopyOperationCreateFromFactory<T, TValue, TAttributeValueFactory>
+    : ICopyOperation<T>
+    where TAttributeValueFactory : class
 {
     /// <summary>
-    /// A helper strategy used to copy attributes where the value is retrieved from a factory
-    /// and retrieved during the copy process.
+    /// Initializes this helper.
     /// </summary>
-    /// <typeparam name="T">type to copy of the attribute.</typeparam>
-    /// <typeparam name="TValue">Type of the attribute being inline processed / "copied".</typeparam>
-    /// <typeparam name="TAttributeValueFactory">interface type of the attribute value factory.</typeparam>
-    internal interface ICopyOperationCreateFromFactory<T, TValue, TAttributeValueFactory>
-        : ICopyOperation<T>
-        where TAttributeValueFactory : class
-    {
-        /// <summary>
-        /// Initializes this helper.
-        /// </summary>
-        void Initialize(
-            Expression<Func<T, TValue>> targetExpression,
-            Expression<Func<TAttributeValueFactory, TValue>> attrValueExpression);
-    }
+    void Initialize(
+        Expression<Func<T, TValue>> targetExpression,
+        Expression<Func<TAttributeValueFactory, TValue>> attrValueExpression);
 }

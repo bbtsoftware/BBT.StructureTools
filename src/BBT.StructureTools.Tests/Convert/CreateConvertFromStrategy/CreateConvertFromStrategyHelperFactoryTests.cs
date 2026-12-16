@@ -1,51 +1,50 @@
-namespace BBT.StructureTools.Tests.Convert
+namespace BBT.StructureTools.Tests.Convert;
+
+using BBT.StrategyPattern;
+using BBT.StructureTools.Convert;
+using BBT.StructureTools.Extensions.Convert;
+using BBT.StructureTools.Tests.Convert.Registrations;
+using BBT.StructureTools.Tests.Convert.Registrations.WholeStructure;
+using BBT.StructureTools.Tests.Convert.TestData;
+using BBT.StructureTools.Tests.TestTools;
+using Ninject;
+using Shouldly;
+using Xunit;
+
+public class CreateConvertFromStrategyHelperFactoryTests
 {
-    using BBT.StrategyPattern;
-    using BBT.StructureTools.Convert;
-    using BBT.StructureTools.Extensions.Convert;
-    using BBT.StructureTools.Tests.Convert.Registrations;
-    using BBT.StructureTools.Tests.Convert.Registrations.WholeStructure;
-    using BBT.StructureTools.Tests.Convert.TestData;
-    using BBT.StructureTools.Tests.TestTools;
-    using Ninject;
-    using Shouldly;
-    using Xunit;
+    private static IKernel container;
 
-    public class CreateConvertFromStrategyHelperFactoryTests
+    public CreateConvertFromStrategyHelperFactoryTests()
     {
-        private static IKernel container;
+        container = TestIocContainer.Initialize();
+    }
 
-        public CreateConvertFromStrategyHelperFactoryTests()
-        {
-            container = TestIocContainer.Initialize();
-        }
+    [Fact]
+    public void GetConvertHelper_NoReverseRelation_GetsExpectedTypes()
+    {
+        container.Bind(typeof(ICreateConvertFromStrategyHelperFactory<,,>)).To(typeof(CreateConvertFromStrategyHelperFactory<,,>));
+        container.Bind(typeof(ICreateConvertFromStrategyHelper<,,>)).To(typeof(CreateConvertFromStrategyHelper<,,>));
+        container.Bind(typeof(IGenericStrategyProvider<,>)).To(typeof(GenericStrategyProvider<,>));
 
-        [Fact]
-        public void GetConvertHelper_NoReverseRelation_GetsExpectedTypes()
-        {
-            container.Bind(typeof(ICreateConvertFromStrategyHelperFactory<,,>)).To(typeof(CreateConvertFromStrategyHelperFactory<,,>));
-            container.Bind(typeof(ICreateConvertFromStrategyHelper<,,>)).To(typeof(CreateConvertFromStrategyHelper<,,>));
-            container.Bind(typeof(IGenericStrategyProvider<,>)).To(typeof(GenericStrategyProvider<,>));
+        var testCandidate = container.Get<ICreateConvertFromStrategyHelperFactory<SourceTreeLeaf, TargetTreeLeaf, IForTest>>();
+        var helper = testCandidate.GetConvertHelper();
 
-            var testCandidate = container.Get<ICreateConvertFromStrategyHelperFactory<SourceTreeLeaf, TargetTreeLeaf, IForTest>>();
-            var helper = testCandidate.GetConvertHelper();
+        testCandidate.ShouldBeOfType<CreateConvertFromStrategyHelperFactory<SourceTreeLeaf, TargetTreeLeaf, IForTest>>();
+        helper.ShouldBeOfType<CreateConvertFromStrategyHelper<SourceTreeLeaf, TargetTreeLeaf, IForTest>>();
+    }
 
-            testCandidate.ShouldBeOfType<CreateConvertFromStrategyHelperFactory<SourceTreeLeaf, TargetTreeLeaf, IForTest>>();
-            helper.ShouldBeOfType<CreateConvertFromStrategyHelper<SourceTreeLeaf, TargetTreeLeaf, IForTest>>();
-        }
+    [Fact]
+    public void GetConvertHelper_WithReverseRelation_GetsExpectedTypes()
+    {
+        container.Bind(typeof(ICreateConvertFromStrategyHelperFactory<,,>)).To(typeof(CreateConvertFromStrategyHelperFactory<,,>));
+        container.Bind(typeof(ICreateConvertFromStrategyHelper<,,,>)).To(typeof(CreateConvertFromStrategyHelperReverse<,,,>));
+        container.Bind(typeof(IGenericStrategyProvider<,>)).To(typeof(GenericStrategyProvider<,>));
 
-        [Fact]
-        public void GetConvertHelper_WithReverseRelation_GetsExpectedTypes()
-        {
-            container.Bind(typeof(ICreateConvertFromStrategyHelperFactory<,,>)).To(typeof(CreateConvertFromStrategyHelperFactory<,,>));
-            container.Bind(typeof(ICreateConvertFromStrategyHelper<,,,>)).To(typeof(CreateConvertFromStrategyHelperReverse<,,,>));
-            container.Bind(typeof(IGenericStrategyProvider<,>)).To(typeof(GenericStrategyProvider<,>));
+        var testCandidate = container.Get<ICreateConvertFromStrategyHelperFactory<SourceBaseLeaf, TargetBaseLeaf, IForTest>>();
+        var helper = testCandidate.GetConvertHelper(x => x.TargetRoot);
 
-            var testCandidate = container.Get<ICreateConvertFromStrategyHelperFactory<SourceBaseLeaf, TargetBaseLeaf, IForTest>>();
-            var helper = testCandidate.GetConvertHelper(x => x.TargetRoot);
-
-            testCandidate.ShouldBeOfType<CreateConvertFromStrategyHelperFactory<SourceBaseLeaf, TargetBaseLeaf, IForTest>>();
-            helper.ShouldBeOfType<CreateConvertFromStrategyHelperReverse<SourceBaseLeaf, TargetBaseLeaf, TargetRoot, IForTest>>();
-        }
+        testCandidate.ShouldBeOfType<CreateConvertFromStrategyHelperFactory<SourceBaseLeaf, TargetBaseLeaf, IForTest>>();
+        helper.ShouldBeOfType<CreateConvertFromStrategyHelperReverse<SourceBaseLeaf, TargetBaseLeaf, TargetRoot, IForTest>>();
     }
 }

@@ -1,24 +1,23 @@
 ﻿using System.Collections.Generic;
 
-namespace BBT.StructureTools.Extension
+namespace BBT.StructureTools.Extension;
+
+/// <summary>
+/// Extension class for collections.
+/// </summary>
+internal static class CollectionExtension
 {
     /// <summary>
-    /// Extension class for collections.
+    /// Add the <paramref name="collectionToBeAdded"/> items to <paramref name="collectionToAddTo"/>.
     /// </summary>
-    internal static class CollectionExtension
+    /// <typeparam name="TBase">Type of the collection to which elements of <typeparamref name="TChild"/> added.</typeparam>
+    /// <typeparam name="TChild">Type of the collection elements which are added to the <paramref name="collectionToAddTo"/>.</typeparam>
+    internal static void AddRangeToMe<TBase, TChild>(this ICollection<TBase> collectionToAddTo, IEnumerable<TChild> collectionToBeAdded)
+        where TChild : TBase
     {
-        /// <summary>
-        /// Add the <paramref name="collectionToBeAdded"/> items to <paramref name="collectionToAddTo"/>.
-        /// </summary>
-        /// <typeparam name="TBase">Type of the collection to which elements of <typeparamref name="TChild"/> added.</typeparam>
-        /// <typeparam name="TChild">Type of the collection elements which are added to the <paramref name="collectionToAddTo"/>.</typeparam>
-        internal static void AddRangeToMe<TBase, TChild>(this ICollection<TBase> collectionToAddTo, IEnumerable<TChild> collectionToBeAdded)
-            where TChild : TBase
+        foreach (var item in collectionToBeAdded)
         {
-            foreach (var item in collectionToBeAdded)
-            {
-                collectionToAddTo.Add(item);
-            }
+            collectionToAddTo.Add(item);
         }
     }
 }

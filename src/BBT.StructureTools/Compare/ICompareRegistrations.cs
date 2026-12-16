@@ -1,19 +1,18 @@
 ﻿using BBT.StructureTools.Compare.Helper;
 
-namespace BBT.StructureTools.Compare
+namespace BBT.StructureTools.Compare;
+
+/// <summary>
+/// Used to declare attributes used for comparison.
+/// </summary>
+/// <typeparam name="TModelToCompare">The model type which shall be compared.</typeparam>
+/// <typeparam name="TCompareIntention">The intention of the comparison.</typeparam>
+public interface ICompareRegistrations<TModelToCompare, TCompareIntention>
+    where TModelToCompare : class
+    where TCompareIntention : IBaseComparerIntention
 {
     /// <summary>
     /// Used to declare attributes used for comparison.
     /// </summary>
-    /// <typeparam name="TModelToCompare">The model type which shall be compared.</typeparam>
-    /// <typeparam name="TCompareIntention">The intention of the comparison.</typeparam>
-    public interface ICompareRegistrations<TModelToCompare, TCompareIntention>
-        where TModelToCompare : class
-        where TCompareIntention : IBaseComparerIntention
-    {
-        /// <summary>
-        /// Used to declare attributes used for comparison.
-        /// </summary>
-        void DoRegistrations(IEqualityComparerHelperRegistration<TModelToCompare> registrations);
-    }
+    void DoRegistrations(IEqualityComparerHelperRegistration<TModelToCompare> registrations);
 }

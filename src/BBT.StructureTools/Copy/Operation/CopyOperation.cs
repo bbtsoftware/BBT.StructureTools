@@ -4,34 +4,33 @@ using System.Reflection;
 using BBT.StructureTools.Copy;
 using BBT.StructureTools.Extension;
 
-namespace BBT.StructureTools.Copy.Operation
+namespace BBT.StructureTools.Copy.Operation;
+
+/// <inheritdoc/>
+internal class CopyOperation<T, TValue> : ICopyOperation<T>
 {
-    /// <inheritdoc/>
-    internal class CopyOperation<T, TValue> : ICopyOperation<T>
+    private readonly Func<T, TValue> func;
+    private readonly string propertyName;
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="CopyOperation{T,TValue}"/> class.
+    /// </summary>
+    public CopyOperation(Expression<Func<T, TValue>> expression)
     {
-        private readonly Func<T, TValue> func;
-        private readonly string propertyName;
+        this.func = expression.Compile();
+        this.propertyName = ReflectionUtils.GetPropertyName(expression);
+    }
 
-        /// <summary>
-        /// Initializes a new instance of the <see cref="CopyOperation{T,TValue}"/> class.
-        /// </summary>
-        public CopyOperation(Expression<Func<T, TValue>> expression)
+    /// <inheritdoc/>
+    public void Copy(T source, T target, ICopyCallContext copyCallContext)
+    {
+        var value = this.func.Invoke(source);
+
+        var targetProperty = target.GetType().GetProperty(this.propertyName, BindingFlags.Public | BindingFlags.Instance);
+
+        if (targetProperty != null)
         {
-            this.func = expression.Compile();
-            this.propertyName = ReflectionUtils.GetPropertyName(expression);
-        }
-
-        /// <inheritdoc/>
-        public void Copy(T source, T target, ICopyCallContext copyCallContext)
-        {
-            var value = this.func.Invoke(source);
-
-            var targetProperty = target.GetType().GetProperty(this.propertyName, BindingFlags.Public | BindingFlags.Instance);
-
-            if (targetProperty != null)
-            {
-                targetProperty.SetValue(target, value, null);
-            }
+            targetProperty.SetValue(target, value, null);
         }
     }
 }

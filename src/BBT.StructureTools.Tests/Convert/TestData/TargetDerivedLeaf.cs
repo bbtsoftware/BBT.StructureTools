@@ -1,17 +1,16 @@
-﻿namespace BBT.StructureTools.Tests.Convert.TestData
-{
-    using System;
-    using BBT.StructureTools.Convert;
+﻿namespace BBT.StructureTools.Tests.Convert.TestData;
 
+using System;
+using BBT.StructureTools.Convert;
+
+/// <summary>
+/// Test data for convert tests.
+/// </summary>
+public class TargetDerivedLeaf : TargetBaseLeaf
+{
     /// <summary>
-    /// Test data for convert tests.
+    /// Gets or sets data
+    /// used to test <see cref="IConvertRegistration{TSource, TTarget}.RegisterCreateToOneFromGenericStrategyWithReverseRelation"/>.
     /// </summary>
-    public class TargetDerivedLeaf : TargetBaseLeaf
-    {
-        /// <summary>
-        /// Gets or sets data
-        /// used to test <see cref="IConvertRegistration{TSource, TTarget}.RegisterCreateToOneFromGenericStrategyWithReverseRelation"/>.
-        /// </summary>
-        public Guid OriginId { get; set; }
-    }
+    public Guid OriginId { get; set; }
 }

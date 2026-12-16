@@ -2,26 +2,25 @@
 using BBT.StructureTools.Extension;
 using BBT.StructureTools.Initialization;
 
-namespace BBT.StructureTools.Convert.Strategy
+namespace BBT.StructureTools.Convert.Strategy;
+
+/// <inheritdoc/>
+internal class ConvertStrategyProvider<TSource, TTarget, TIntention> : IConvertStrategyProvider<TSource, TTarget, TIntention>
+    where TIntention : IBaseConvertIntention
 {
     /// <inheritdoc/>
-    internal class ConvertStrategyProvider<TSource, TTarget, TIntention> : IConvertStrategyProvider<TSource, TTarget, TIntention>
-        where TIntention : IBaseConvertIntention
+    public ISourceConvertStrategy<TSource, TTarget, TIntention> GetConvertStrategyFromSource(TSource source)
     {
-        /// <inheritdoc/>
-        public ISourceConvertStrategy<TSource, TTarget, TIntention> GetConvertStrategyFromSource(TSource source)
-        {
-            var strategies = IocHandler.Instance.IocResolver.GetAllInstances<ISourceConvertStrategy<TSource, TTarget, TIntention>>();
+        var strategies = IocHandler.Instance.IocResolver.GetAllInstances<ISourceConvertStrategy<TSource, TTarget, TIntention>>();
 
-            return strategies.SingleWithExceptionMessage(x => x.IsResponsible(source), "No convert strategy for these parameters found.");
-        }
+        return strategies.SingleWithExceptionMessage(x => x.IsResponsible(source), "No convert strategy for these parameters found.");
+    }
 
-        /// <inheritdoc/>
-        public ITargetConvertStrategy<TSource, TTarget, TIntention> GetConvertStrategyFromTarget(TTarget target)
-        {
-            var strategies = IocHandler.Instance.IocResolver.GetAllInstances<ITargetConvertStrategy<TSource, TTarget, TIntention>>();
+    /// <inheritdoc/>
+    public ITargetConvertStrategy<TSource, TTarget, TIntention> GetConvertStrategyFromTarget(TTarget target)
+    {
+        var strategies = IocHandler.Instance.IocResolver.GetAllInstances<ITargetConvertStrategy<TSource, TTarget, TIntention>>();
 
-            return strategies.SingleWithExceptionMessage(x => x.IsResponsible(target), "No convert strategy for these parameters found.");
-        }
+        return strategies.SingleWithExceptionMessage(x => x.IsResponsible(target), "No convert strategy for these parameters found.");
     }
 }

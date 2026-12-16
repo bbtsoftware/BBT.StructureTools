@@ -1,24 +1,23 @@
 ﻿using System;
 using System.Linq.Expressions;
 
-namespace BBT.StructureTools.Copy.Operation
+namespace BBT.StructureTools.Copy.Operation;
+
+/// <summary>
+/// A copy operation which adds cross referenceprocessing operations while perfoming the copy
+/// procedure.
+/// </summary>
+/// <typeparam name="T">Type of the object being copied.</typeparam>
+/// <typeparam name="TCrossReferencedModel">Type of cross referenced model.</typeparam>
+/// <typeparam name="TReferencingModel">Type of the object being copied.</typeparam>
+internal interface ICopyOperationCrossReferenceProcessing<in T, TCrossReferencedModel, TReferencingModel> : ICopyOperation<T>
+    where T : class
+    where TCrossReferencedModel : class
+    where TReferencingModel : class
 {
     /// <summary>
-    /// A copy operation which adds cross referenceprocessing operations while perfoming the copy
-    /// procedure.
+    /// Initializes the operation with a list of <see cref="IBaseAdditionalProcessing"/>.
+    /// List can be empty, but must not be null.
     /// </summary>
-    /// <typeparam name="T">Type of the object being copied.</typeparam>
-    /// <typeparam name="TCrossReferencedModel">Type of cross referenced model.</typeparam>
-    /// <typeparam name="TReferencingModel">Type of the object being copied.</typeparam>
-    internal interface ICopyOperationCrossReferenceProcessing<in T, TCrossReferencedModel, TReferencingModel> : ICopyOperation<T>
-        where T : class
-        where TCrossReferencedModel : class
-        where TReferencingModel : class
-    {
-        /// <summary>
-        /// Initializes the operation with a list of <see cref="IBaseAdditionalProcessing"/>.
-        /// List can be empty, but must not be null.
-        /// </summary>
-        void Initialize(Expression<Func<TReferencingModel, TCrossReferencedModel>> referencingProperty);
-    }
+    void Initialize(Expression<Func<TReferencingModel, TCrossReferencedModel>> referencingProperty);
 }

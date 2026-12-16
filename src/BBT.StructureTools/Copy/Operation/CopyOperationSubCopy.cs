@@ -1,28 +1,27 @@
 ﻿using BBT.StructureTools.Copy;
 using BBT.StructureTools.Extension;
 
-namespace BBT.StructureTools.Copy.Operation
+namespace BBT.StructureTools.Copy.Operation;
+
+/// <inheritdoc/>
+internal class CopyOperationSubCopy<T> : ICopyOperation<T>
+    where T : class
 {
-    /// <inheritdoc/>
-    internal class CopyOperationSubCopy<T> : ICopyOperation<T>
-        where T : class
+    private readonly ICopy<T> copier;
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="CopyOperationSubCopy{T}"/> class.
+    /// </summary>
+    public CopyOperationSubCopy(ICopy<T> copier)
     {
-        private readonly ICopy<T> copier;
+        copier.NotNull(nameof(copier));
 
-        /// <summary>
-        /// Initializes a new instance of the <see cref="CopyOperationSubCopy{T}"/> class.
-        /// </summary>
-        public CopyOperationSubCopy(ICopy<T> copier)
-        {
-            copier.NotNull(nameof(copier));
+        this.copier = copier;
+    }
 
-            this.copier = copier;
-        }
-
-        /// <inheritdoc/>
-        public void Copy(T source, T target, ICopyCallContext copyCallContext)
-        {
-            this.copier.Copy(source, target, copyCallContext);
-        }
+    /// <inheritdoc/>
+    public void Copy(T source, T target, ICopyCallContext copyCallContext)
+    {
+        this.copier.Copy(source, target, copyCallContext);
     }
 }

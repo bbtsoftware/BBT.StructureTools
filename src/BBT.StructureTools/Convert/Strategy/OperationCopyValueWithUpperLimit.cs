@@ -5,74 +5,73 @@ using BBT.StructureTools;
 using BBT.StructureTools.Extension;
 using BBT.StructureTools.Provider;
 
-namespace BBT.StructureTools.Convert.Strategy
+namespace BBT.StructureTools.Convert.Strategy;
+
+/// <inheritdoc/>
+internal class OperationCopyValueWithUpperLimit<TSource, TTarget, TValue>
+    : IOperationCopyValueWithUpperLimit<TSource, TTarget, TValue>
+    where TSource : class
+    where TTarget : class
+    where TValue : IComparable<TValue>
 {
-    /// <inheritdoc/>
-    internal class OperationCopyValueWithUpperLimit<TSource, TTarget, TValue>
-        : IOperationCopyValueWithUpperLimit<TSource, TTarget, TValue>
-        where TSource : class
-        where TTarget : class
-        where TValue : IComparable<TValue>
+    private readonly IDefaultValueProvider defaultValueProvider;
+
+    /// <summary>
+    /// Function to get the source's property value.
+    /// </summary>
+    private Func<TSource, TValue> sourceFunc;
+
+    /// <summary>
+    /// Function to get the look-up value.
+    /// </summary>
+    private Func<TSource, TValue> sourceUpperLimitFunc;
+
+    /// <summary>
+    ///  Expression which declares the target value.
+    /// </summary>
+    private Expression<Func<TTarget, TValue>> targetExpression;
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="OperationCopyValueWithUpperLimit{TSource, TTarget, TValue}"/> class.
+    /// </summary>
+    public OperationCopyValueWithUpperLimit(
+        IDefaultValueProvider defaultValueProvider)
     {
-        private readonly IDefaultValueProvider defaultValueProvider;
+        defaultValueProvider.NotNull(nameof(defaultValueProvider));
 
-        /// <summary>
-        /// Function to get the source's property value.
-        /// </summary>
-        private Func<TSource, TValue> sourceFunc;
+        this.defaultValueProvider = defaultValueProvider;
+    }
 
-        /// <summary>
-        /// Function to get the look-up value.
-        /// </summary>
-        private Func<TSource, TValue> sourceUpperLimitFunc;
+    /// <inheritdoc/>
+    public void Initialize(
+        Func<TSource, TValue> sourceFunc,
+        Func<TSource, TValue> sourceUpperLimitFunc,
+        Expression<Func<TTarget, TValue>> targetExpression)
+    {
+        sourceFunc.NotNull(nameof(sourceFunc));
+        sourceUpperLimitFunc.NotNull(nameof(sourceUpperLimitFunc));
+        targetExpression.NotNull(nameof(targetExpression));
 
-        /// <summary>
-        ///  Expression which declares the target value.
-        /// </summary>
-        private Expression<Func<TTarget, TValue>> targetExpression;
+        this.sourceFunc = sourceFunc;
+        this.sourceUpperLimitFunc = sourceUpperLimitFunc;
+        this.targetExpression = targetExpression;
+    }
 
-        /// <summary>
-        /// Initializes a new instance of the <see cref="OperationCopyValueWithUpperLimit{TSource, TTarget, TValue}"/> class.
-        /// </summary>
-        public OperationCopyValueWithUpperLimit(
-            IDefaultValueProvider defaultValueProvider)
-        {
-            defaultValueProvider.NotNull(nameof(defaultValueProvider));
+    /// <inheritdoc/>
+    public void Execute(
+        TSource source,
+        TTarget target,
+        ICollection<IBaseAdditionalProcessing> additionalProcessings)
+    {
+        source.NotNull(nameof(source));
+        target.NotNull(nameof(target));
 
-            this.defaultValueProvider = defaultValueProvider;
-        }
+        var sourceValue = this.sourceFunc.Invoke(source);
+        var upperLimitValue = this.sourceUpperLimitFunc(source);
 
-        /// <inheritdoc/>
-        public void Initialize(
-            Func<TSource, TValue> sourceFunc,
-            Func<TSource, TValue> sourceUpperLimitFunc,
-            Expression<Func<TTarget, TValue>> targetExpression)
-        {
-            sourceFunc.NotNull(nameof(sourceFunc));
-            sourceUpperLimitFunc.NotNull(nameof(sourceUpperLimitFunc));
-            targetExpression.NotNull(nameof(targetExpression));
-
-            this.sourceFunc = sourceFunc;
-            this.sourceUpperLimitFunc = sourceUpperLimitFunc;
-            this.targetExpression = targetExpression;
-        }
-
-        /// <inheritdoc/>
-        public void Execute(
-            TSource source,
-            TTarget target,
-            ICollection<IBaseAdditionalProcessing> additionalProcessings)
-        {
-            source.NotNull(nameof(source));
-            target.NotNull(nameof(target));
-
-            var sourceValue = this.sourceFunc.Invoke(source);
-            var upperLimitValue = this.sourceUpperLimitFunc(source);
-
-            var value = this.defaultValueProvider.ApplyUpperLimit(sourceValue, upperLimitValue);
-            target.SetPropertyValue(
-                this.targetExpression,
-                value);
-        }
+        var value = this.defaultValueProvider.ApplyUpperLimit(sourceValue, upperLimitValue);
+        target.SetPropertyValue(
+            this.targetExpression,
+            value);
     }
 }

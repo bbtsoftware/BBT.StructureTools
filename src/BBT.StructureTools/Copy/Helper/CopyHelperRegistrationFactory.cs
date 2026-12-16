@@ -1,19 +1,18 @@
-﻿namespace BBT.StructureTools.Copy.Helper
+﻿namespace BBT.StructureTools.Copy.Helper;
+
+/// <summary>
+/// Factory to create an instance of CopyHelperRegistration.
+/// </summary>
+internal class CopyHelperRegistrationFactory : ICopyHelperRegistrationFactory
 {
     /// <summary>
-    /// Factory to create an instance of CopyHelperRegistration.
+    /// Creates an instance of CopyHelperRegistration.
     /// </summary>
-    internal class CopyHelperRegistrationFactory : ICopyHelperRegistrationFactory
+    /// <typeparam name="T">Creation type.</typeparam>
+    /// <returns>Created instance of CopyHelperRegistration.</returns>
+    public ICopyHelperRegistration<T> Create<T>()
+        where T : class
     {
-        /// <summary>
-        /// Creates an instance of CopyHelperRegistration.
-        /// </summary>
-        /// <typeparam name="T">Creation type.</typeparam>
-        /// <returns>Created instance of CopyHelperRegistration.</returns>
-        public ICopyHelperRegistration<T> Create<T>()
-            where T : class
-        {
-            return new CopyHelperRegistration<T>();
-        }
+        return new CopyHelperRegistration<T>();
     }
 }

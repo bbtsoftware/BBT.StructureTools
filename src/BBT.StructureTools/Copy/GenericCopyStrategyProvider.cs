@@ -1,24 +1,23 @@
 ﻿using BBT.StrategyPattern;
 using BBT.StructureTools.Copy.Strategy;
 
-namespace BBT.StructureTools.Copy
+namespace BBT.StructureTools.Copy;
+
+/// <summary>
+/// <see cref="ICopyStrategyProvider{TStrategy,TCriterion}"/>.
+/// </summary>
+/// <typeparam name="TStrategy">see above.</typeparam>
+/// <typeparam name="TCriterion">see above.</typeparam>
+internal class GenericCopyStrategyProvider<TStrategy, TCriterion>
+    : GenericStrategyProvider<TStrategy, TCriterion>,
+    ICopyStrategyProvider<TStrategy, TCriterion>
+    where TStrategy : ICopyStrategy<TCriterion>
 {
     /// <summary>
-    /// <see cref="ICopyStrategyProvider{TStrategy,TCriterion}"/>.
+    /// Initializes a new instance of the <see cref="GenericCopyStrategyProvider{TStrategy, TCriterion}"/> class.
     /// </summary>
-    /// <typeparam name="TStrategy">see above.</typeparam>
-    /// <typeparam name="TCriterion">see above.</typeparam>
-    internal class GenericCopyStrategyProvider<TStrategy, TCriterion>
-        : GenericStrategyProvider<TStrategy, TCriterion>,
-        ICopyStrategyProvider<TStrategy, TCriterion>
-        where TStrategy : ICopyStrategy<TCriterion>
+    public GenericCopyStrategyProvider(IStrategyLocator<TStrategy> strategyLocator)
+        : base(strategyLocator)
     {
-        /// <summary>
-        /// Initializes a new instance of the <see cref="GenericCopyStrategyProvider{TStrategy, TCriterion}"/> class.
-        /// </summary>
-        public GenericCopyStrategyProvider(IStrategyLocator<TStrategy> strategyLocator)
-            : base(strategyLocator)
-        {
-        }
     }
 }

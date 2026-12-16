@@ -1,27 +1,26 @@
 ﻿using System;
 
-namespace BBT.StructureTools.Convert
+namespace BBT.StructureTools.Convert;
+
+/// <summary>
+/// Defines a type which abstracts the retrieval of temporal data
+/// within the structure tools.
+/// </summary>
+/// <typeparam name="T">
+/// the type which is described.
+/// </typeparam>
+public interface ITemporalDataDescriptor<in T>
+    where T : class
 {
     /// <summary>
-    /// Defines a type which abstracts the retrieval of temporal data
-    /// within the structure tools.
+    /// Gets the <see cref="DateTime"/> which marks the begin
+    /// of the temporal period defined by <paramref name="data"/>.
     /// </summary>
-    /// <typeparam name="T">
-    /// the type which is described.
-    /// </typeparam>
-    public interface ITemporalDataDescriptor<in T>
-        where T : class
-    {
-        /// <summary>
-        /// Gets the <see cref="DateTime"/> which marks the begin
-        /// of the temporal period defined by <paramref name="data"/>.
-        /// </summary>
-        DateTime GetBegin(T data);
+    DateTime GetBegin(T data);
 
-        /// <summary>
-        /// Gets the <see cref="DateTime"/> which marks the end
-        /// of the temporal period defined by <paramref name="data"/>.
-        /// </summary>
-        DateTime GetEnd(T data);
-    }
+    /// <summary>
+    /// Gets the <see cref="DateTime"/> which marks the end
+    /// of the temporal period defined by <paramref name="data"/>.
+    /// </summary>
+    DateTime GetEnd(T data);
 }

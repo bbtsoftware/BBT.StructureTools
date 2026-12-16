@@ -4,34 +4,33 @@ using BBT.StructureTools.Convert;
 using BBT.StructureTools.Extension;
 using BBT.StructureTools.Initialization;
 
-namespace BBT.StructureTools.Extensions.Convert
+namespace BBT.StructureTools.Extensions.Convert;
+
+/// <inheritdoc/>
+public class CreateConvertFromStrategyHelperFactory<TSource, TTarget, TConvertIntention>
+    : ICreateConvertFromStrategyHelperFactory<TSource, TTarget, TConvertIntention>
+    where TSource : class
+    where TTarget : class
+    where TConvertIntention : IBaseConvertIntention
 {
     /// <inheritdoc/>
-    public class CreateConvertFromStrategyHelperFactory<TSource, TTarget, TConvertIntention>
-        : ICreateConvertFromStrategyHelperFactory<TSource, TTarget, TConvertIntention>
-        where TSource : class
-        where TTarget : class
-        where TConvertIntention : IBaseConvertIntention
+    public ICreateConvertHelper<TSource, TTarget, TConvertIntention> GetConvertHelper()
     {
-        /// <inheritdoc/>
-        public ICreateConvertHelper<TSource, TTarget, TConvertIntention> GetConvertHelper()
-        {
-            var convertHelper = IocHandler.Instance.IocResolver
-                .GetInstance<ICreateConvertFromStrategyHelper<TSource, TTarget, TConvertIntention>>();
-            return convertHelper;
-        }
+        var convertHelper = IocHandler.Instance.IocResolver
+            .GetInstance<ICreateConvertFromStrategyHelper<TSource, TTarget, TConvertIntention>>();
+        return convertHelper;
+    }
 
-        /// <inheritdoc/>
-        public ICreateConvertHelper<TSource, TTarget, TReverseRelation, TConvertIntention> GetConvertHelper<TReverseRelation>(
-            Expression<Func<TTarget, TReverseRelation>> reverseRelationExpr)
-            where TReverseRelation : class
-        {
-            reverseRelationExpr.NotNull(nameof(reverseRelationExpr));
+    /// <inheritdoc/>
+    public ICreateConvertHelper<TSource, TTarget, TReverseRelation, TConvertIntention> GetConvertHelper<TReverseRelation>(
+        Expression<Func<TTarget, TReverseRelation>> reverseRelationExpr)
+        where TReverseRelation : class
+    {
+        reverseRelationExpr.NotNull(nameof(reverseRelationExpr));
 
-            var convertHelper = IocHandler.Instance.IocResolver
-                .GetInstance<ICreateConvertFromStrategyHelper<TSource, TTarget, TReverseRelation, TConvertIntention>>();
-            convertHelper.SetupReverseRelation(reverseRelationExpr);
-            return convertHelper;
-        }
+        var convertHelper = IocHandler.Instance.IocResolver
+            .GetInstance<ICreateConvertFromStrategyHelper<TSource, TTarget, TReverseRelation, TConvertIntention>>();
+        convertHelper.SetupReverseRelation(reverseRelationExpr);
+        return convertHelper;
     }
 }

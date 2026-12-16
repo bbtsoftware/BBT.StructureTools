@@ -1,58 +1,57 @@
-namespace BBT.StructureTools.Tests.Copy
+namespace BBT.StructureTools.Tests.Copy;
+
+using System;
+using System.Collections.Generic;
+using BBT.StructureTools.Copy;
+using BBT.StructureTools.Copy.Helper;
+using BBT.StructureTools.Tests.TestTools;
+using Ninject;
+using Shouldly;
+using Xunit;
+
+public class CopyOperationInlineValueProcessingTests
 {
-    using System;
-    using System.Collections.Generic;
-    using BBT.StructureTools.Copy;
-    using BBT.StructureTools.Copy.Helper;
-    using BBT.StructureTools.Tests.TestTools;
-    using Ninject;
-    using Shouldly;
-    using Xunit;
+    private readonly ICopy<TestClass> testCandidate;
 
-    public class CopyOperationInlineValueProcessingTests
+    public CopyOperationInlineValueProcessingTests()
     {
-        private readonly ICopy<TestClass> testCandidate;
+        var kernel = TestIocContainer.Initialize();
 
-        public CopyOperationInlineValueProcessingTests()
+        kernel.Bind<ICopyRegistrations<TestClass>>().To<TestClassCopyRegistrations>();
+
+        this.testCandidate = kernel.Get<ICopy<TestClass>>();
+    }
+
+    /// <summary>
+    /// Tests ICopy.Copy.
+    /// </summary>
+    [Fact]
+    public void MustExecuteInlineCopyProcessing()
+    {
+        // Arrange
+        var source = new TestClass();
+        var target = new TestClass();
+
+        // Act
+        this.testCandidate.Copy(source, target, new List<IBaseAdditionalProcessing>());
+
+        // Assert
+        target.TestGuid.ShouldNotBe(Guid.Empty);
+    }
+
+    private class TestClass
+    {
+        public Guid TestGuid { get; set; } = Guid.Empty;
+    }
+
+    private class TestClassCopyRegistrations : ICopyRegistrations<TestClass>
+    {
+        public void DoRegistrations(ICopyHelperRegistration<TestClass> registrations)
         {
-            var kernel = TestIocContainer.Initialize();
+            registrations.ShouldNotBeNull();
 
-            kernel.Bind<ICopyRegistrations<TestClass>>().To<TestClassCopyRegistrations>();
-
-            this.testCandidate = kernel.Get<ICopy<TestClass>>();
-        }
-
-        /// <summary>
-        /// Tests ICopy.Copy.
-        /// </summary>
-        [Fact]
-        public void MustExecuteInlineCopyProcessing()
-        {
-            // Arrange
-            var source = new TestClass();
-            var target = new TestClass();
-
-            // Act
-            this.testCandidate.Copy(source, target, new List<IBaseAdditionalProcessing>());
-
-            // Assert
-            target.TestGuid.ShouldNotBe(Guid.Empty);
-        }
-
-        private class TestClass
-        {
-            public Guid TestGuid { get; set; } = Guid.Empty;
-        }
-
-        private class TestClassCopyRegistrations : ICopyRegistrations<TestClass>
-        {
-            public void DoRegistrations(ICopyHelperRegistration<TestClass> registrations)
-            {
-                registrations.ShouldNotBeNull();
-
-                registrations
-                    .RegisterInlineValueProcessing(x => x.TestGuid, () => Guid.NewGuid());
-            }
+            registrations
+                .RegisterInlineValueProcessing(x => x.TestGuid, () => Guid.NewGuid());
         }
     }
 }

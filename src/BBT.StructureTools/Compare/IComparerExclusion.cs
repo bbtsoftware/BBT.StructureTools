@@ -1,25 +1,24 @@
 ﻿using System;
 
-namespace BBT.StructureTools.Compare
+namespace BBT.StructureTools.Compare;
+
+/// <summary>
+/// Interface for <see cref="IComparer{TModel, TComparerIntention}"/> exclusions.
+/// </summary>
+public interface IComparerExclusion
 {
     /// <summary>
-    /// Interface for <see cref="IComparer{TModel, TComparerIntention}"/> exclusions.
+    /// Gets the type of exclusion.
     /// </summary>
-    public interface IComparerExclusion
-    {
-        /// <summary>
-        /// Gets the type of exclusion.
-        /// </summary>
-        TypeOfComparerExclusion TypeOfComparerExclusion { get; }
+    TypeOfComparerExclusion TypeOfComparerExclusion { get; }
 
-        /// <summary>
-        /// Gets the excluded model type.
-        /// </summary>
-        Type ExcludedModelType { get; }
+    /// <summary>
+    /// Gets the excluded model type.
+    /// </summary>
+    Type ExcludedModelType { get; }
 
-        /// <summary>
-        /// Gets the excluded property.
-        /// </summary>
-        string ExcludedPropertyName { get; }
-    }
+    /// <summary>
+    /// Gets the excluded property.
+    /// </summary>
+    string ExcludedPropertyName { get; }
 }
