@@ -39,12 +39,12 @@ public class CopyOperationInlineValueProcessingTests
         target.TestGuid.ShouldNotBe(Guid.Empty);
     }
 
-    private class TestClass
+    private sealed class TestClass
     {
         public Guid TestGuid { get; set; } = Guid.Empty;
     }
 
-    private class TestClassCopyRegistrations : ICopyRegistrations<TestClass>
+    private sealed class TestClassCopyRegistrations : ICopyRegistrations<TestClass>
     {
         public void DoRegistrations(ICopyHelperRegistration<TestClass> registrations)
         {

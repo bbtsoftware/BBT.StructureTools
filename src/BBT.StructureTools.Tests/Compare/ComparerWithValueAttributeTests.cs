@@ -94,14 +94,14 @@ public class ComparerWithValueAttributeTests
         result.ShouldBeTrue();
     }
 
-    private class TestClass
+    private sealed class TestClass
     {
         public int Value1 { get; set; }
 
         public int Value2 { get; set; }
     }
 
-    private class TestClassCompareRegistrations : ICompareRegistrations<TestClass, ITestCompareIntention>
+    private sealed class TestClassCompareRegistrations : ICompareRegistrations<TestClass, ITestCompareIntention>
     {
         public void DoRegistrations(IEqualityComparerHelperRegistration<TestClass> registrations)
         {

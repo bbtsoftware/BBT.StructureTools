@@ -13,7 +13,6 @@ using Xunit;
 
 public class ComparerWithObjectAttributeWithDistinguishedComparerIntTests
 {
-
     private static IComparer<TestAttribute, ITestCompareIntention> distinguishedComparer;
     private readonly IComparer<TestClass, ITestCompareIntention> testCandidate;
 
@@ -167,19 +166,19 @@ public class ComparerWithObjectAttributeWithDistinguishedComparerIntTests
         result.ShouldBeTrue();
     }
 
-    private class TestClass
+    private sealed class TestClass
     {
         public TestAttribute TestAttribute { get; set; }
     }
 
-    private class TestAttribute
+    private sealed class TestAttribute
     {
         public int TestValue1 { get; set; }
 
         public int TestValue2 { get; set; }
     }
 
-    private class TestAttributeCompareRegistrations : ICompareRegistrations<TestAttribute, ITestCompareIntention>
+    private sealed class TestAttributeCompareRegistrations : ICompareRegistrations<TestAttribute, ITestCompareIntention>
     {
         public void DoRegistrations(IEqualityComparerHelperRegistration<TestAttribute> registrations)
         {
@@ -189,7 +188,7 @@ public class ComparerWithObjectAttributeWithDistinguishedComparerIntTests
         }
     }
 
-    private class TestClassCompareRegistrations : ICompareRegistrations<TestClass, ITestCompareIntention>
+    private sealed class TestClassCompareRegistrations : ICompareRegistrations<TestClass, ITestCompareIntention>
     {
         public void DoRegistrations(IEqualityComparerHelperRegistration<TestClass> registrations)
         {
@@ -200,5 +199,4 @@ public class ComparerWithObjectAttributeWithDistinguishedComparerIntTests
                 ComparerWithObjectAttributeWithDistinguishedComparerIntTests.distinguishedComparer);
         }
     }
-
 }

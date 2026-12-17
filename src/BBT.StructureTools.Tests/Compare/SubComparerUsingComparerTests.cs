@@ -175,11 +175,11 @@ public class SubComparerUsingComparerTests
         public int TestValue2 { get; set; }
     }
 
-    private class TestClassChild : TestClassParent
+    private sealed class TestClassChild : TestClassParent
     {
     }
 
-    private class TestClassParentCompareRegistrations : ICompareRegistrations<TestClassParent, ITestCompareIntention>
+    private sealed class TestClassParentCompareRegistrations : ICompareRegistrations<TestClassParent, ITestCompareIntention>
     {
         public void DoRegistrations(IEqualityComparerHelperRegistration<TestClassParent> registrations)
         {
@@ -189,7 +189,7 @@ public class SubComparerUsingComparerTests
         }
     }
 
-    private class TestClassChildCompareRegistrations : ICompareRegistrations<TestClassChild, ITestCompareIntention>
+    private sealed class TestClassChildCompareRegistrations : ICompareRegistrations<TestClassChild, ITestCompareIntention>
     {
         public void DoRegistrations(IEqualityComparerHelperRegistration<TestClassChild> registrations)
         {

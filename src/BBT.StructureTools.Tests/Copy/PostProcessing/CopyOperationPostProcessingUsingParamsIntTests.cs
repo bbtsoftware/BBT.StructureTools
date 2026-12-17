@@ -11,7 +11,6 @@ using Xunit;
 
 public sealed class CopyOperationPostProcessingUsingParamsIntTests
 {
-
     private readonly ICopy<ITestClass> testCandidate;
 
     public CopyOperationPostProcessingUsingParamsIntTests()
@@ -61,7 +60,7 @@ public sealed class CopyOperationPostProcessingUsingParamsIntTests
     /// <summary>
     /// Implementation of <see cref="ITestClass"/>.
     /// </summary>
-    private class TestClass : ITestClass
+    private sealed class TestClass : ITestClass
     {
         /// <summary>
         /// Gets or sets a Test value.
@@ -74,7 +73,7 @@ public sealed class CopyOperationPostProcessingUsingParamsIntTests
         public int TestValue2 { get; set; }
     }
 
-    private class TestClassCopyRegistrations : ICopyRegistrations<ITestClass>
+    private sealed class TestClassCopyRegistrations : ICopyRegistrations<ITestClass>
     {
         public void DoRegistrations(ICopyHelperRegistration<ITestClass> registrations)
         {

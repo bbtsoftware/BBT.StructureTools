@@ -723,5 +723,4 @@ public class ConverterIntTests
         container.Bind<ISourceConvertStrategy<SourceBaseLeaf, TargetBaseLeaf, IForTest>>().To<GenericSourceConvertStrategy<SourceBaseLeaf, TargetBaseLeaf, IForTest, SourceDerivedLeaf, TargetDerivedLeaf>>();
         container.Bind<ICopyRegistrations<BaseData>>().To<BaseDataCopyRegistrations>();
     }
-
 }

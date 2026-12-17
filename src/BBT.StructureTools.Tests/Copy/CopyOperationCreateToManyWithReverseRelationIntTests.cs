@@ -161,7 +161,7 @@ public class CopyOperationCreateToManyWithReverseRelationIntTests
         void MakeChildrenCollectionNull();
     }
 
-    private class ParentTestClass : IParentTestClass
+    private sealed class ParentTestClass : IParentTestClass
     {
         public ICollection<IChildTestClass> Children { get; set; } = new List<IChildTestClass>();
 
@@ -186,12 +186,12 @@ public class CopyOperationCreateToManyWithReverseRelationIntTests
         }
     }
 
-    private class ChildTestClass : IChildTestClass
+    private sealed class ChildTestClass : IChildTestClass
     {
         public IParentTestClass ParentReference { get; set; }
     }
 
-    private class ChildTestClassCopyRegistrations : ICopyRegistrations<IChildTestClass>
+    private sealed class ChildTestClassCopyRegistrations : ICopyRegistrations<IChildTestClass>
     {
         // Further notice: This class is needed and it's registration via IoC container
         // is mandatory. Otherwise copying the child elements wouldn't work!
@@ -201,7 +201,7 @@ public class CopyOperationCreateToManyWithReverseRelationIntTests
         }
     }
 
-    private class TestClassCopyRegistrations : ICopyRegistrations<IParentTestClass>
+    private sealed class TestClassCopyRegistrations : ICopyRegistrations<IParentTestClass>
     {
         public void DoRegistrations(ICopyHelperRegistration<IParentTestClass> registrations)
         {

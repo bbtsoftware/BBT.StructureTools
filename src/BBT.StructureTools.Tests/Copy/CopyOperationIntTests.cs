@@ -79,14 +79,14 @@ public class CopyOperationIntTests
         target.Value2.ShouldBe(39);
     }
 
-    private class TestClass
+    private sealed class TestClass
     {
         public int Value1 { get; set; }
 
         public int Value2 { get; set; }
     }
 
-    private class TestClassCopyRegistrations : ICopyRegistrations<TestClass>
+    private sealed class TestClassCopyRegistrations : ICopyRegistrations<TestClass>
     {
         public void DoRegistrations(ICopyHelperRegistration<TestClass> registrations)
         {
