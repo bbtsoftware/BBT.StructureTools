@@ -4,7 +4,6 @@
     <TargetFrameworks>netstandard2.0;net10.0</TargetFrameworks>
     <LangVersion>10.0</LangVersion>
     <AssemblyTitle>BBT.StructureTools</AssemblyTitle>
-    <CodeAnalysisRuleSet>..\BBT.StructureTools.ruleset</CodeAnalysisRuleSet>
     <DocumentationFile>bin\$(Configuration)\BBT.StructureTools.xml</DocumentationFile>
     <OutputPath>bin\$(Configuration)\</OutputPath>
     <DebugSymbols>true</DebugSymbols>
@@ -14,9 +13,7 @@
     <Title>BBT StructureTools</Title>
     <Description>.NET classes for copying, comparing and converting object structures.</Description>
     <Product>BBT.StructureTools</Product>
-    <Company>BBT Software AG</Company>
     <Authors>BBT Software AG</Authors>
-    <Copyright>Copyright © BBT Software AG</Copyright>
     <PackageId>BBT.StructureTools</PackageId>
     <PackageTags>StructureTools Functional</PackageTags>
     <PackageIcon>icon.png</PackageIcon>
@@ -38,8 +35,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="BBT.Maybe" Version="3.1.1" />
-    <PackageReference Include="BBT.StrategyPattern" Version="1.1.0" />
+    <PackageReference Include="BBT.Maybe" />
+    <PackageReference Include="BBT.StrategyPattern" />
   </ItemGroup>
   
   <ItemGroup>
