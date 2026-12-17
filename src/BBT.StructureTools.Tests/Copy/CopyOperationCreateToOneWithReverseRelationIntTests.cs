@@ -42,7 +42,7 @@ public class CopyOperationCreateToOneWithReverseRelationIntTests
         this.testCandidate.Copy(
             testClassParentOriginal,
             testClassParentCopy,
-            new List<IBaseAdditionalProcessing>());
+            []);
 
         // Assert
         // Make sure original and copy of the parent object are not the same.
@@ -71,7 +71,7 @@ public class CopyOperationCreateToOneWithReverseRelationIntTests
         this.testCandidate.Copy(
             testClassParentOriginal,
             testClassParentCopy,
-            new List<IBaseAdditionalProcessing>());
+            []);
 
         // Assert
         // Make sure original and copy of the parent object are not the same.

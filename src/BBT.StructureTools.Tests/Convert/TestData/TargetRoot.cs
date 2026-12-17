@@ -127,7 +127,7 @@ public class TargetRoot : RootBase
     /// Gets or sets the TargetLeafs.
     /// </summary>
     [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly", Justification = "ToDo needs refacotrings of structure tools.")]
-    public IList<TargetBaseLeaf> TargetLeafs { get; set; } = new List<TargetBaseLeaf>();
+    public IList<TargetBaseLeaf> TargetLeafs { get; set; } = [];
 
     /// <summary>
     /// Gets or sets data

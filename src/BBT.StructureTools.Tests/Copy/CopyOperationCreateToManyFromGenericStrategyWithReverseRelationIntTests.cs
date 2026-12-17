@@ -46,7 +46,7 @@ public class CopyOperationCreateToManyFromGenericStrategyWithReverseRelationIntT
         this.testCandidate.Copy(
             testClassParentOriginal,
             testClassParentCopy,
-            new List<IBaseAdditionalProcessing>());
+            []);
 
         var testClassParentCopyChildren = testClassParentCopy.Children.Cast<ChildTestClass>().ToList();
         var testClassParentOriginchildren = testClassParentOriginal.Children.Cast<ChildTestClass>().ToList();
@@ -93,7 +93,7 @@ public class CopyOperationCreateToManyFromGenericStrategyWithReverseRelationIntT
             this.testCandidate.Copy(
                 testClassParentOriginal,
                 testClassParentCopy,
-                new List<IBaseAdditionalProcessing>()));
+                []));
     }
 
     /// <summary>
@@ -111,7 +111,7 @@ public class CopyOperationCreateToManyFromGenericStrategyWithReverseRelationIntT
         this.testCandidate.Copy(
             testClassParentOriginal,
             testClassParentCopy,
-            new List<IBaseAdditionalProcessing>());
+            []);
 
         // Assert
         // Make sure original and copy of the parent object are not the same.
@@ -172,7 +172,7 @@ public class CopyOperationCreateToManyFromGenericStrategyWithReverseRelationIntT
 
     private sealed class ParentTestClass : IParentTestClass
     {
-        public ICollection<IChildTestClass> Children { get; set; } = new List<IChildTestClass>();
+        public ICollection<IChildTestClass> Children { get; set; } = [];
 
         public Guid Identifier { get; } = Guid.NewGuid();
 

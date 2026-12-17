@@ -53,10 +53,9 @@ public class CopierIntegrationTests
         this.testCandidate.Copy(
             testClassParentOriginal,
             testClassParentCopy,
-            new List<IBaseAdditionalProcessing>
-            {
+            [
                 new GenericContinueCopyInterception<IChildTestClass>(obj => false),
-            });
+            ]);
 
         var testClassParentCopyChildren = testClassParentCopy.Children.Cast<ChildTestClass>().ToList();
 
@@ -94,10 +93,9 @@ public class CopierIntegrationTests
         this.testCandidate.Copy(
             testClassParentOriginal,
             testClassParentCopy,
-            new List<IBaseAdditionalProcessing>
-            {
+            [
                 new GenericContinueCopyInterception<IChildTestClass2>(obj => false),
-            });
+            ]);
 
         var testClassParentCopyChildren = testClassParentCopy.Children.Cast<ChildTestClass>().ToList();
 
@@ -140,10 +138,9 @@ public class CopierIntegrationTests
         this.testCandidate.Copy(
             testClassParentOriginal,
             testClassParentCopy,
-            new List<IBaseAdditionalProcessing>
-            {
+            [
                 new GenericContinueCopyInterception<IChildTestClass>(obj => false),
-            });
+            ]);
 
         var testClassParentCopyChildren = testClassParentCopy.Children.ToList();
 
@@ -212,7 +209,7 @@ public class CopierIntegrationTests
 
     private sealed class ParentTestClass : IParentTestClass
     {
-        public IList<IChildTestClass> Children { get; set; } = new List<IChildTestClass>();
+        public IList<IChildTestClass> Children { get; set; } = [];
 
         // This identifier shall only be used to divide original and copied parent objects when
         // debugging the unit tests.

@@ -53,8 +53,10 @@ public class ConverterIntTests
         };
 
         // Act
-        var processings = new List<IBaseAdditionalProcessing>();
-        processings.Add(new GenericContinueConvertInterception<MasterData, TargetRoot>(x => x.IsDefault));
+        var processings = new List<IBaseAdditionalProcessing>
+        {
+            new GenericContinueConvertInterception<MasterData, TargetRoot>(x => x.IsDefault),
+        };
         converter.Convert(sourceRoot, targetRoot, processings);
 
         // Assert
@@ -195,22 +197,24 @@ public class ConverterIntTests
         var preProcHits = 0;
 
         // Act
-        var processings = new List<IBaseAdditionalProcessing>();
-        processings.Add(new GenericConvertPostProcessing<SourceTreeLeaf, TargetTreeLeaf>((x, y) => targetIds.Add(y.Id)));
-        processings.Add(new GenericContinueConvertInterception<SourceTreeLeaf, TargetTreeLeaf>(
+        var processings = new List<IBaseAdditionalProcessing>
+        {
+            new GenericConvertPostProcessing<SourceTreeLeaf, TargetTreeLeaf>((x, y) => targetIds.Add(y.Id)),
+            new GenericContinueConvertInterception<SourceTreeLeaf, TargetTreeLeaf>(
             x =>
             {
                 sourceIds.Add(x.Id);
                 return true;
-            }));
-        processings.Add(new GenericConvertPreProcessing<SourceTreeLeaf, TargetTreeLeaf>((x, y) => preProcHits++));
+            }),
+            new GenericConvertPreProcessing<SourceTreeLeaf, TargetTreeLeaf>((x, y) => preProcHits++),
+        };
 
         converter.Convert(sourceTree, targetTree, processings);
 
         // Assert
         sourceTree.Leafs.Count.ShouldBe(targetTree.TargetLeafs.Count);
-        targetIds.ShouldBe(targetTree.TargetLeafs.Select(x => x.Id).ToList(), ignoreOrder: true);
-        sourceIds.ShouldBe(sourceTree.Leafs.Select(x => x.Id).ToList(), ignoreOrder: true);
+        targetIds.ShouldBe([.. targetTree.TargetLeafs.Select(x => x.Id)], ignoreOrder: true);
+        sourceIds.ShouldBe([.. sourceTree.Leafs.Select(x => x.Id)], ignoreOrder: true);
         preProcHits.ShouldBe(2);
     }
 

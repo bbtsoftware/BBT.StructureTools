@@ -1,6 +1,5 @@
 ﻿namespace BBT.StructureTools.Tests.TestTools;
 
-using System;
 using BBT.StrategyPattern;
 using BBT.StructureTools.Initialization;
 using BBT.StructureTools.Tests.TestTools.IoC;
@@ -17,7 +16,7 @@ public static class TestIocContainer
     /// <summary>
     /// Register types for copy, convert, and compare with
     /// Ninject and create a resolver which is assigned to the
-    /// <see cref="IocHandler.IocResolver"/>. The <see cref="INinjectContainer"/>
+    /// <see cref="IocHandler.IocResolver"/>. The <see cref="IKernel"/>
     /// which is used within the <see cref="IocHandler.IocResolver"/> is being
     /// returned for further manipulation from within the calling test or test setup method.
     /// </summary>
@@ -35,9 +34,9 @@ public static class TestIocContainer
         kernel.Bind(typeof(IInstanceCreator<,>)).To(typeof(GenericInstanceCreator<,>));
 
         IocHandler.Instance.DoIocRegistrations(
-            (Type abstraction, Type implementation) =>
+            (abstraction, implementation) =>
                 kernel.Bind(abstraction).To(implementation),
-            (Type abstraction, Type implementation) =>
+            (abstraction, implementation) =>
                 kernel.Bind(abstraction).To(implementation).InTransientScope());
 
         return kernel;

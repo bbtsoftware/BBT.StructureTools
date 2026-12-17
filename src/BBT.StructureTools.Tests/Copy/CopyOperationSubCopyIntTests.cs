@@ -34,7 +34,7 @@ public class CopyOperationSubCopyIntTests
         var target = new TestClassChild();
 
         // Act
-        this.testCandidate.Copy(source, target, new List<IBaseAdditionalProcessing>());
+        this.testCandidate.Copy(source, target, []);
 
         // Assert
         target.Value1.ShouldBe(45);
@@ -51,7 +51,7 @@ public class CopyOperationSubCopyIntTests
         var target = new TestClassChild { Value2 = 35 };
 
         // Act
-        this.testCandidate.Copy(source, target, new List<IBaseAdditionalProcessing>());
+        this.testCandidate.Copy(source, target, []);
 
         // Assert
         target.Value2.ShouldBe(35);

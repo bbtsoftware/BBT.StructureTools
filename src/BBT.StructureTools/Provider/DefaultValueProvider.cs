@@ -59,7 +59,7 @@ internal class DefaultValueProvider : IDefaultValueProvider
         {
             this.defaultValuesDic.Add(typeof(T), new List<object> { value });
 
-            if (additionalValues.Any())
+            if (additionalValues.Length > 0)
             {
                 this.defaultValuesDic[typeof(T)].AddRange(additionalValues.Cast<object>());
             }

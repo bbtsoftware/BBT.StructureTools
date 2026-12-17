@@ -33,7 +33,7 @@ public class CopyOperationRegisterCreateFromFactoryTests
         var target = new TestClass();
 
         // Act
-        this.testCandidate.Copy(source, target, new List<IBaseAdditionalProcessing>());
+        this.testCandidate.Copy(source, target, []);
 
         // Assert
         target.Value1.ShouldBe(888);

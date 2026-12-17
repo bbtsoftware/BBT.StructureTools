@@ -34,7 +34,7 @@ public class CopyOperationPostProcessingWithoutUsingParamsIntTest
         var testClassCopy = new TestClass();
 
         // Act
-        this.testCandidate.Copy(testClassOriginal, testClassCopy, new List<IBaseAdditionalProcessing>());
+        this.testCandidate.Copy(testClassOriginal, testClassCopy, []);
 
         // Assert
         testClassCopy.TestValue.ShouldBe(234);

@@ -33,7 +33,7 @@ public class CopyOperationIntTests
         var target = new TestClass();
 
         // Act
-        this.testCandidate.Copy(source, target, new List<IBaseAdditionalProcessing>());
+        this.testCandidate.Copy(source, target, []);
 
         // Assert
         target.Value1.ShouldBe(42);
@@ -50,7 +50,7 @@ public class CopyOperationIntTests
         var target = new TestClass { Value2 = 35 };
 
         // Act
-        this.testCandidate.Copy(source, target, new List<IBaseAdditionalProcessing>());
+        this.testCandidate.Copy(source, target, []);
 
         // Assert
         target.Value2.ShouldBe(35);

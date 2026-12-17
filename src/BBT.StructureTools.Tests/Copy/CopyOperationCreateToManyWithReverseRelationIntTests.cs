@@ -51,7 +51,7 @@ public class CopyOperationCreateToManyWithReverseRelationIntTests
         this.testCandidate.Copy(
             testClassParentOriginal,
             testClassParentCopy,
-            new List<IBaseAdditionalProcessing>());
+            []);
 
         var testClassParentCopyChildren = testClassParentCopy.Children.OfType<ChildTestClass>().ToList();
 
@@ -89,7 +89,7 @@ public class CopyOperationCreateToManyWithReverseRelationIntTests
             this.testCandidate.Copy(
                 testClassParentOriginal,
                 testClassParentCopy,
-                new List<IBaseAdditionalProcessing>()));
+                []));
     }
 
     /// <summary>
@@ -107,7 +107,7 @@ public class CopyOperationCreateToManyWithReverseRelationIntTests
         this.testCandidate.Copy(
             testClassParentOriginal,
             testClassParentCopy,
-            new List<IBaseAdditionalProcessing>());
+            []);
 
         // Assert
         // Make sure original and copy of the parent object are not the same.
@@ -163,7 +163,7 @@ public class CopyOperationCreateToManyWithReverseRelationIntTests
 
     private sealed class ParentTestClass : IParentTestClass
     {
-        public ICollection<IChildTestClass> Children { get; set; } = new List<IChildTestClass>();
+        public ICollection<IChildTestClass> Children { get; set; } = [];
 
         // ReSharper disable once ConvertToAutoProperty it's as intended here.
         // This identifier shall only be used to divide original and copied parent objects when

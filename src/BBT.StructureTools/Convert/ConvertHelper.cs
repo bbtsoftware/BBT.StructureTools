@@ -1,6 +1,5 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
-using BBT.StructureTools;
 using BBT.StructureTools.Extension;
 
 namespace BBT.StructureTools.Convert;
@@ -54,7 +53,7 @@ internal class ConvertHelper : IConvertHelper
         source.NotNull(nameof(source));
         additionalProcessings.NotNull(nameof(additionalProcessings));
 
-        var interceptors = additionalProcessings.OfType<IConvertInterception<TSourceClass, TTargetClass>>();
-        return !interceptors.Any() || interceptors.Any(x => x.CallConverter(source));
+        var interceptors = additionalProcessings.OfType<IConvertInterception<TSourceClass, TTargetClass>>().ToArray();
+        return interceptors.Length == 0 || interceptors.Any(x => x.CallConverter(source));
     }
 }
