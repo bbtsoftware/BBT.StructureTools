@@ -4,7 +4,6 @@
     <TargetFrameworks>netstandard2.0;net10.0</TargetFrameworks>
     <LangVersion>10.0</LangVersion>
     <AssemblyTitle>BBT.StructureTools.Extensions</AssemblyTitle>
-    <CodeAnalysisRuleSet>..\BBT.StructureTools.ruleset</CodeAnalysisRuleSet>
     <DocumentationFile>bin\$(Configuration)\BBT.StructureTools.xml</DocumentationFile>
     <OutputPath>bin\$(Configuration)\</OutputPath>
     <DebugSymbols>true</DebugSymbols>
@@ -14,9 +13,7 @@
     <Title>BBT StructureTools Extensions</Title>
     <Description>Extensions to BBT.StructureTools (e.g. implementations of ICreateConvertHelper and IConvertHelperFactory interfaces).</Description>
     <Product>BBT.StructureTools</Product>
-    <Company>BBT Software AG</Company>
     <Authors>BBT Software AG</Authors>
-    <Copyright>Copyright © BBT Software AG</Copyright>
     <PackageId>BBT.StructureTools.Extensions</PackageId>
     <PackageTags>StructureTools Functional</PackageTags>
     <PackageIcon>icon.png</PackageIcon>
