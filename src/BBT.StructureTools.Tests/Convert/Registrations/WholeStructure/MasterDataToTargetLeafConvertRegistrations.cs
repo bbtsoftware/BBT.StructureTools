@@ -15,11 +15,11 @@ public class MasterDataToTargetLeafConvertRegistrations : IConvertRegistrations<
     /// <summary>
     /// See <see cref="IConvertRegistrations{TSource, TTarget, TConvertIntention}.DoRegistrations"/>.
     /// </summary>
-    public void DoRegistrations(IConvertRegistration<MasterData, TargetTreeLeaf> aRegistrations)
+    public void DoRegistrations(IConvertRegistration<MasterData, TargetTreeLeaf> registrations)
     {
-        aRegistrations.NotNull(nameof(aRegistrations));
+        registrations.NotNull(nameof(registrations));
 
-        aRegistrations
+        registrations
             .RegisterCopyAttribute(x => x.Id, x => x.MasterDataId);
     }
 }

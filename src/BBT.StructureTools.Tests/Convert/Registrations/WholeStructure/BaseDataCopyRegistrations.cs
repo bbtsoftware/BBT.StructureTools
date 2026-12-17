@@ -16,10 +16,10 @@ public class BaseDataCopyRegistrations : ICopyRegistrations<BaseData>
     /// <summary>
     /// See <see cref="IConvertRegistrations{TSource, TTarget, TConvertIntention}.DoRegistrations"/>.
     /// </summary>
-    public void DoRegistrations(ICopyHelperRegistration<BaseData> aRegistrations)
+    public void DoRegistrations(ICopyHelperRegistration<BaseData> registrations)
     {
-        aRegistrations.NotNull(nameof(aRegistrations));
+        registrations.NotNull(nameof(registrations));
 
-        aRegistrations.RegisterAttribute(x => x.BaseDataId);
+        registrations.RegisterAttribute(x => x.BaseDataId);
     }
 }

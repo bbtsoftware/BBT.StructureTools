@@ -14,11 +14,11 @@ public class EnumConvertValueRegistrations : IConvertValueRegistrations<SourceEn
     /// <summary>
     /// See <see cref="IConvertValueRegistrations{TSource, TTarget}.DoRegistrations"/>.
     /// </summary>
-    public void DoRegistrations(IConvertValueRegistration<SourceEnum, TargetEnum> aRegistration)
+    public void DoRegistrations(IConvertValueRegistration<SourceEnum, TargetEnum> registration)
     {
-        aRegistration.NotNull(nameof(aRegistration));
+        registration.NotNull(nameof(registration));
 
-        aRegistration
+        registration
             .Register(SourceEnum.Value1, TargetEnum.Value1)
             .Register(SourceEnum.Value2, TargetEnum.Value2)
             .EndRegistrations();

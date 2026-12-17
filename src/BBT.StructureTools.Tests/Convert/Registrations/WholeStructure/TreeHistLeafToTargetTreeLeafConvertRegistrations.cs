@@ -14,11 +14,11 @@ public class TreeHistLeafToTargetTreeLeafConvertRegistrations
     /// <summary>
     /// See <see cref="IConvertRegistrations{TSource, TTarget, TConvertIntention}.DoRegistrations"/>.
     /// </summary>
-    public void DoRegistrations(IConvertRegistration<SourceTreeHistLeaf, TargetTreeLeaf> aRegistrations)
+    public void DoRegistrations(IConvertRegistration<SourceTreeHistLeaf, TargetTreeLeaf> registrations)
     {
-        aRegistrations.NotNull(nameof(aRegistrations));
+        registrations.NotNull(nameof(registrations));
 
-        aRegistrations
+        registrations
             .RegisterCopyAttribute(x => x.TreeHistLeafId, x => x.OriginTreeHistLeafId);
     }
 }
