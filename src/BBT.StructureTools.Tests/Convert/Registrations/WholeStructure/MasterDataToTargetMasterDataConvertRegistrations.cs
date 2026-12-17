@@ -13,11 +13,11 @@ public class MasterDataToTargetMasterDataConvertRegistrations : IConvertRegistra
     /// <summary>
     /// See <see cref="IConvertRegistrations{TSource, TTarget, TConvertIntention}.DoRegistrations"/>.
     /// </summary>
-    public void DoRegistrations(IConvertRegistration<MasterData, TargetMasterData> aRegistrations)
+    public void DoRegistrations(IConvertRegistration<MasterData, TargetMasterData> registrations)
     {
-        aRegistrations.NotNull(nameof(aRegistrations));
+        registrations.NotNull(nameof(registrations));
 
-        aRegistrations
+        registrations
             .RegisterCopyAttribute(x => x.Id, x => x.OriginId)
             .RegisterCopyAttribute(x => x.IsDefault, x => x.IsDefault);
     }

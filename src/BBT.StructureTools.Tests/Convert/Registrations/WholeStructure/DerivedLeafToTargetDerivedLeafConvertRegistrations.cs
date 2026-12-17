@@ -16,11 +16,11 @@ public class DerivedLeafToTargetDerivedLeafConvertRegistrations
     /// <summary>
     /// See <see cref="IConvertRegistrations{TSource, TTarget, TConvertIntention}.DoRegistrations"/>.
     /// </summary>
-    public void DoRegistrations(IConvertRegistration<SourceDerivedLeaf, TargetDerivedLeaf> aRegistrations)
+    public void DoRegistrations(IConvertRegistration<SourceDerivedLeaf, TargetDerivedLeaf> registrations)
     {
-        aRegistrations.NotNull(nameof(aRegistrations));
+        registrations.NotNull(nameof(registrations));
 
-        aRegistrations
+        registrations
             .RegisterCopyAttribute(x => x.Id, x => x.OriginId);
     }
 }

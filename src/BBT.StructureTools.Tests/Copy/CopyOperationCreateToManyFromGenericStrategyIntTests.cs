@@ -238,11 +238,11 @@ public class CopyOperationCreateToManyFromGenericStrategyIntTests
             return new ChildTestClass();
         }
 
-        public void Copy(IChildTestClass source, IChildTestClass target, ICopyCallContext copyCalcontext)
+        public void Copy(IChildTestClass source, IChildTestClass target, ICopyCallContext copyCallContext)
         {
             source.ShouldNotBeNull();
             target.ShouldNotBeNull();
-            copyCalcontext.ShouldNotBeNull();
+            copyCallContext.ShouldNotBeNull();
 
             target.TestValue = source.TestValue * 2;
         }

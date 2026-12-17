@@ -13,10 +13,10 @@ public class RootToRootBaseConvertRegistration : IConvertRegistrations<SourceRoo
     /// <summary>
     /// See <see cref="IConvertRegistrations{TSource, TTarget, TConvertIntention}.DoRegistrations"/>.
     /// </summary>
-    public void DoRegistrations(IConvertRegistration<SourceRoot, RootBase> aRegistrations)
+    public void DoRegistrations(IConvertRegistration<SourceRoot, RootBase> registrations)
     {
-        aRegistrations.NotNull(nameof(aRegistrations));
+        registrations.NotNull(nameof(registrations));
 
-        aRegistrations.RegisterCopyAttribute(x => x.Id, x => x.TargetId);
+        registrations.RegisterCopyAttribute(x => x.Id, x => x.TargetId);
     }
 }
