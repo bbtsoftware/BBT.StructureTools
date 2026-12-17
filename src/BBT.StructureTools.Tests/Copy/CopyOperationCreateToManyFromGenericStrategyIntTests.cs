@@ -14,7 +14,6 @@ using Xunit;
 
 public class CopyOperationCreateToManyFromGenericStrategyIntTests
 {
-
     private readonly ICopy<ParentTestClass> testCandidate;
 
     public CopyOperationCreateToManyFromGenericStrategyIntTests()
@@ -47,7 +46,7 @@ public class CopyOperationCreateToManyFromGenericStrategyIntTests
         this.testCandidate.Copy(
             testClassParentOriginal,
             testClassParentCopy,
-            new List<IBaseAdditionalProcessing>());
+            []);
 
         var testClassParentCopyChildren = testClassParentCopy.Children.Cast<ChildTestClass>().ToList();
         var testClassParentOriginchildren = testClassParentOriginal.Children.Cast<ChildTestClass>().ToList();
@@ -88,7 +87,7 @@ public class CopyOperationCreateToManyFromGenericStrategyIntTests
             this.testCandidate.Copy(
                 testClassParentOriginal,
                 testClassParentCopy,
-                new List<IBaseAdditionalProcessing>()));
+                []));
     }
 
     /// <summary>
@@ -106,7 +105,7 @@ public class CopyOperationCreateToManyFromGenericStrategyIntTests
         this.testCandidate.Copy(
             testClassParentOriginal,
             testClassParentCopy,
-            new List<IBaseAdditionalProcessing>());
+            []);
 
         // Assert
         // Make sure original and copy of the parent object are not the same.
@@ -160,9 +159,9 @@ public class CopyOperationCreateToManyFromGenericStrategyIntTests
         void MakeChildrenCollectionNull();
     }
 
-    private class ParentTestClass : IParentTestClass
+    private sealed class ParentTestClass : IParentTestClass
     {
-        public IList<IChildTestClass> Children { get; set; } = new List<IChildTestClass>();
+        public IList<IChildTestClass> Children { get; set; } = [];
 
         // ReSharper disable once ConvertToAutoProperty it's as intended here.
         // This identifier shall only be used to divide original and copied parent objects when
@@ -185,7 +184,7 @@ public class CopyOperationCreateToManyFromGenericStrategyIntTests
         }
     }
 
-    private class ChildTestClass : IChildTestClass
+    private sealed class ChildTestClass : IChildTestClass
     {
         /// <summary>
         /// Gets or sets a value which can be used for testing purposes.
@@ -193,7 +192,7 @@ public class CopyOperationCreateToManyFromGenericStrategyIntTests
         public int TestValue { get; set; }
     }
 
-    private class ChildTestClassCopyRegistrations : ICopyRegistrations<IChildTestClass>
+    private sealed class ChildTestClassCopyRegistrations : ICopyRegistrations<IChildTestClass>
     {
         public void DoRegistrations(ICopyHelperRegistration<IChildTestClass> registrations)
         {
@@ -201,7 +200,7 @@ public class CopyOperationCreateToManyFromGenericStrategyIntTests
         }
     }
 
-    private class TestClassCopyRegistrations : ICopyRegistrations<IParentTestClass>
+    private sealed class TestClassCopyRegistrations : ICopyRegistrations<IParentTestClass>
     {
         public void DoRegistrations(ICopyHelperRegistration<IParentTestClass> registrations)
         {
@@ -224,7 +223,7 @@ public class CopyOperationCreateToManyFromGenericStrategyIntTests
         IChildTestClass CreateTestClass();
     }
 
-    private class TestStrategy : ITestStrategy
+    private sealed class TestStrategy : ITestStrategy
     {
         public bool IsResponsible(IChildTestClass criterion)
         {
@@ -249,7 +248,7 @@ public class CopyOperationCreateToManyFromGenericStrategyIntTests
         }
     }
 
-    private class TestFactory : IGenericStrategyProvider<TestStrategy, IChildTestClass>
+    private sealed class TestFactory : IGenericStrategyProvider<TestStrategy, IChildTestClass>
     {
         public TestStrategy GetStrategy(IChildTestClass criterion)
         {

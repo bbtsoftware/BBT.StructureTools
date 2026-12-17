@@ -53,10 +53,9 @@ public class CopierIntegrationTests
         this.testCandidate.Copy(
             testClassParentOriginal,
             testClassParentCopy,
-            new List<IBaseAdditionalProcessing>
-            {
+            [
                 new GenericContinueCopyInterception<IChildTestClass>(obj => false),
-            });
+            ]);
 
         var testClassParentCopyChildren = testClassParentCopy.Children.Cast<ChildTestClass>().ToList();
 
@@ -94,10 +93,9 @@ public class CopierIntegrationTests
         this.testCandidate.Copy(
             testClassParentOriginal,
             testClassParentCopy,
-            new List<IBaseAdditionalProcessing>
-            {
+            [
                 new GenericContinueCopyInterception<IChildTestClass2>(obj => false),
-            });
+            ]);
 
         var testClassParentCopyChildren = testClassParentCopy.Children.Cast<ChildTestClass>().ToList();
 
@@ -140,10 +138,9 @@ public class CopierIntegrationTests
         this.testCandidate.Copy(
             testClassParentOriginal,
             testClassParentCopy,
-            new List<IBaseAdditionalProcessing>
-            {
+            [
                 new GenericContinueCopyInterception<IChildTestClass>(obj => false),
-            });
+            ]);
 
         var testClassParentCopyChildren = testClassParentCopy.Children.ToList();
 
@@ -210,9 +207,9 @@ public class CopierIntegrationTests
         void MakeChildrenCollectionNull();
     }
 
-    private class ParentTestClass : IParentTestClass
+    private sealed class ParentTestClass : IParentTestClass
     {
-        public IList<IChildTestClass> Children { get; set; } = new List<IChildTestClass>();
+        public IList<IChildTestClass> Children { get; set; } = [];
 
         // This identifier shall only be used to divide original and copied parent objects when
         // debugging the unit tests.
@@ -239,11 +236,11 @@ public class CopierIntegrationTests
         public IParentTestClass ParentReference { get; set; }
     }
 
-    private class ChildTestClass2 : ChildTestClass, IChildTestClass2
+    private sealed class ChildTestClass2 : ChildTestClass, IChildTestClass2
     {
     }
 
-    private class ChildTestClassCopyRegistrations : ICopyRegistrations<IChildTestClass>
+    private sealed class ChildTestClassCopyRegistrations : ICopyRegistrations<IChildTestClass>
     {
         // Further notice: This class is needed and it's registration via IoC container
         // is mandatory. Otherwise copying the child elements wouldn't work!
@@ -253,7 +250,7 @@ public class CopierIntegrationTests
         }
     }
 
-    private class ChildTestClass2CopyRegistrations : ICopyRegistrations<IChildTestClass2>
+    private sealed class ChildTestClass2CopyRegistrations : ICopyRegistrations<IChildTestClass2>
     {
         public void DoRegistrations(ICopyHelperRegistration<IChildTestClass2> registrations)
         {
@@ -263,7 +260,7 @@ public class CopierIntegrationTests
         }
     }
 
-    private class TestClassCopyRegistrations : ICopyRegistrations<IParentTestClass>
+    private sealed class TestClassCopyRegistrations : ICopyRegistrations<IParentTestClass>
     {
         public void DoRegistrations(ICopyHelperRegistration<IParentTestClass> registrations)
         {

@@ -14,7 +14,6 @@ using Xunit;
 
 public class CopyOperationCreateToManyFromGenericStrategyWithReverseRelationIntTests
 {
-
     private readonly ICopy<IParentTestClass> testCandidate;
 
     public CopyOperationCreateToManyFromGenericStrategyWithReverseRelationIntTests()
@@ -47,7 +46,7 @@ public class CopyOperationCreateToManyFromGenericStrategyWithReverseRelationIntT
         this.testCandidate.Copy(
             testClassParentOriginal,
             testClassParentCopy,
-            new List<IBaseAdditionalProcessing>());
+            []);
 
         var testClassParentCopyChildren = testClassParentCopy.Children.Cast<ChildTestClass>().ToList();
         var testClassParentOriginchildren = testClassParentOriginal.Children.Cast<ChildTestClass>().ToList();
@@ -94,7 +93,7 @@ public class CopyOperationCreateToManyFromGenericStrategyWithReverseRelationIntT
             this.testCandidate.Copy(
                 testClassParentOriginal,
                 testClassParentCopy,
-                new List<IBaseAdditionalProcessing>()));
+                []));
     }
 
     /// <summary>
@@ -112,7 +111,7 @@ public class CopyOperationCreateToManyFromGenericStrategyWithReverseRelationIntT
         this.testCandidate.Copy(
             testClassParentOriginal,
             testClassParentCopy,
-            new List<IBaseAdditionalProcessing>());
+            []);
 
         // Assert
         // Make sure original and copy of the parent object are not the same.
@@ -171,9 +170,9 @@ public class CopyOperationCreateToManyFromGenericStrategyWithReverseRelationIntT
         void MakeChildrenCollectionNull();
     }
 
-    private class ParentTestClass : IParentTestClass
+    private sealed class ParentTestClass : IParentTestClass
     {
-        public ICollection<IChildTestClass> Children { get; set; } = new List<IChildTestClass>();
+        public ICollection<IChildTestClass> Children { get; set; } = [];
 
         public Guid Identifier { get; } = Guid.NewGuid();
 
@@ -193,7 +192,7 @@ public class CopyOperationCreateToManyFromGenericStrategyWithReverseRelationIntT
         }
     }
 
-    private class ChildTestClass : IChildTestClass
+    private sealed class ChildTestClass : IChildTestClass
     {
         /// <summary>
         /// Gets or sets a value which can be used for testing purposes.
@@ -203,7 +202,7 @@ public class CopyOperationCreateToManyFromGenericStrategyWithReverseRelationIntT
         public IParentTestClass Parent { get; set; }
     }
 
-    private class ChildTestClassCopyRegistrations : ICopyRegistrations<IChildTestClass>
+    private sealed class ChildTestClassCopyRegistrations : ICopyRegistrations<IChildTestClass>
     {
         // Further notice: This class is needed and it's registration via IoC container
         // is mandatory. Otherwise copying the child elements wouldn't work!
@@ -213,7 +212,7 @@ public class CopyOperationCreateToManyFromGenericStrategyWithReverseRelationIntT
         }
     }
 
-    private class TestClassCopyRegistrations : ICopyRegistrations<IParentTestClass>
+    private sealed class TestClassCopyRegistrations : ICopyRegistrations<IParentTestClass>
     {
         public void DoRegistrations(ICopyHelperRegistration<IParentTestClass> registrations)
         {
@@ -233,7 +232,7 @@ public class CopyOperationCreateToManyFromGenericStrategyWithReverseRelationIntT
     {
     }
 
-    private class TestStrategy : ITestStrategy
+    private sealed class TestStrategy : ITestStrategy
     {
         public bool IsResponsible(IChildTestClass criterion)
         {
@@ -256,7 +255,7 @@ public class CopyOperationCreateToManyFromGenericStrategyWithReverseRelationIntT
         }
     }
 
-    private class TestFactory : IGenericStrategyProvider<TestStrategy, IChildTestClass>
+    private sealed class TestFactory : IGenericStrategyProvider<TestStrategy, IChildTestClass>
     {
         public TestStrategy GetStrategy(IChildTestClass criterion)
         {

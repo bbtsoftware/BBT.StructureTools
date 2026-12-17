@@ -42,33 +42,33 @@ public class CopyOperationCrossReferenceProcessingIntTests
         var target = new TestClass();
 
         // Act
-        this.testCandidate.Copy(source, target, new List<IBaseAdditionalProcessing>());
+        this.testCandidate.Copy(source, target, []);
 
         // Assert
         crossReferenceSource.ShouldNotBeSameAs(target.TestClassCrossReferencedChild);
         target.TestClassCrossReferencedChild.ShouldBeSameAs(target.TestClassChild.CrossReference);
     }
 
-    private class TestClass
+    private sealed class TestClass
     {
         public TestClassChild TestClassChild { get; set; }
 
         public TestClassCrossReferencedChild TestClassCrossReferencedChild { get; set; }
     }
 
-    private class TestClassChild
+    private sealed class TestClassChild
     {
         public TestClass Parent { get; set; }
 
         public TestClassCrossReferencedChild CrossReference { get; set; }
     }
 
-    private class TestClassCrossReferencedChild
+    private sealed class TestClassCrossReferencedChild
     {
         public TestClass Parent { get; set; }
     }
 
-    private class TestClassCopyRegistrations : ICopyRegistrations<TestClass>
+    private sealed class TestClassCopyRegistrations : ICopyRegistrations<TestClass>
     {
         public void DoRegistrations(ICopyHelperRegistration<TestClass> registrations)
         {
@@ -86,7 +86,7 @@ public class CopyOperationCrossReferenceProcessingIntTests
         }
     }
 
-    private class TestClassCrossReferencedChildCopyRegistrations : ICopyRegistrations<TestClassCrossReferencedChild>
+    private sealed class TestClassCrossReferencedChildCopyRegistrations : ICopyRegistrations<TestClassCrossReferencedChild>
     {
         public void DoRegistrations(ICopyHelperRegistration<TestClassCrossReferencedChild> registrations)
         {
@@ -94,7 +94,7 @@ public class CopyOperationCrossReferenceProcessingIntTests
         }
     }
 
-    private class TestClassChildCopyRegistrations : ICopyRegistrations<TestClassChild>
+    private sealed class TestClassChildCopyRegistrations : ICopyRegistrations<TestClassChild>
     {
         public void DoRegistrations(ICopyHelperRegistration<TestClassChild> registrations)
         {

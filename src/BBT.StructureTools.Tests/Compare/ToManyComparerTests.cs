@@ -34,11 +34,10 @@ public class ToManyComparerTests
         var testClass = new TestClass()
         {
             ListOfChildren =
-                                     new List<TestClassistOfChildrenItem>
-                                         {
+                                     [
                                              new TestClassistOfChildrenItem(),
                                              new TestClassistOfChildrenItem(),
-                                         },
+                                         ],
         };
 
         // Act
@@ -111,21 +110,21 @@ public class ToManyComparerTests
         var testClass = new TestClass()
         {
             // Explicitly set to different ist instance
-            ListOfChildren = new List<TestClassistOfChildrenItem>
-                                                      {
+            ListOfChildren =
+                                                      [
                                                           new TestClassistOfChildrenItem { TestValue1 = 1 },
                                                           new TestClassistOfChildrenItem { TestValue1 = 1 },
-                                                      },
+                                                      ],
         };
 
         var testClass2 = new TestClass()
         {
             // Explicitly set to different ist instance
-            ListOfChildren = new List<TestClassistOfChildrenItem>
-                                                       {
+            ListOfChildren =
+                                                       [
                                                            new TestClassistOfChildrenItem { TestValue1 = 1 },
                                                            new TestClassistOfChildrenItem { TestValue1 = 1 },
-                                                       },
+                                                       ],
         };
 
         // Act
@@ -145,21 +144,21 @@ public class ToManyComparerTests
         var testClass = new TestClass()
         {
             // Explicitly set to different ist instance
-            ListOfChildren = new List<TestClassistOfChildrenItem>
-                                                      {
+            ListOfChildren =
+                                                      [
                                                           new TestClassistOfChildrenItem { TestValue1 = 1 },
                                                           new TestClassistOfChildrenItem { TestValue1 = 2 },
-                                                      },
+                                                      ],
         };
 
         var testClass2 = new TestClass()
         {
             // Explicitly set to different ist instance
-            ListOfChildren = new List<TestClassistOfChildrenItem>
-                                                       {
+            ListOfChildren =
+                                                       [
                                                            new TestClassistOfChildrenItem { TestValue1 = 2 },
                                                            new TestClassistOfChildrenItem { TestValue1 = 1 },
-                                                       },
+                                                       ],
         };
 
         // Act
@@ -179,21 +178,21 @@ public class ToManyComparerTests
         var testClass = new TestClass()
         {
             // Explicitly set to different ist instance
-            ListOfChildren = new List<TestClassistOfChildrenItem>
-                                                      {
+            ListOfChildren =
+                                                      [
                                                           new TestClassistOfChildrenItem { TestValue1 = 1 },
                                                           new TestClassistOfChildrenItem { TestValue1 = 2 },
-                                                      },
+                                                      ],
         };
 
         var testClass2 = new TestClass()
         {
             // Explicitly set to different ist instance
-            ListOfChildren = new List<TestClassistOfChildrenItem>
-                                                       {
+            ListOfChildren =
+                                                       [
                                                            new TestClassistOfChildrenItem { TestValue1 = 2 },
                                                            new TestClassistOfChildrenItem { TestValue1 = 2 },
-                                                       },
+                                                       ],
         };
 
         // Act
@@ -213,20 +212,20 @@ public class ToManyComparerTests
         var testClass = new TestClass()
         {
             // Explicitly set to different ist instance
-            ListOfChildren = new List<TestClassistOfChildrenItem>
-                                                      {
+            ListOfChildren =
+                                                      [
                                                           new TestClassistOfChildrenItem { TestValue1 = 2 },
-                                                      },
+                                                      ],
         };
 
         var testClass2 = new TestClass()
         {
             // Explicitly set to different ist instance
-            ListOfChildren = new List<TestClassistOfChildrenItem>
-                                                       {
+            ListOfChildren =
+                                                       [
                                                            new TestClassistOfChildrenItem { TestValue1 = 2 },
                                                            new TestClassistOfChildrenItem { TestValue1 = 2 },
-                                                       },
+                                                       ],
         };
 
         // Act
@@ -236,7 +235,7 @@ public class ToManyComparerTests
         result.ShouldBeFalse();
     }
 
-    private class TestClass
+    private sealed class TestClass
     {
         public List<TestClassistOfChildrenItem> ListOfChildren { private get; set; }
 
@@ -246,14 +245,14 @@ public class ToManyComparerTests
         }
     }
 
-    private class TestClassistOfChildrenItem
+    private sealed class TestClassistOfChildrenItem
     {
         public int TestValue1 { get; set; }
 
         public int TestValue2 { get; set; }
     }
 
-    private class TestClassCompareRegistrations : ICompareRegistrations<TestClass, ITestCompareIntention>
+    private sealed class TestClassCompareRegistrations : ICompareRegistrations<TestClass, ITestCompareIntention>
     {
         public void DoRegistrations(IEqualityComparerHelperRegistration<TestClass> registrations)
         {
@@ -265,7 +264,7 @@ public class ToManyComparerTests
         }
     }
 
-    private class TestClassistOfChildrenItecompareRegistrations : ICompareRegistrations<TestClassistOfChildrenItem, ITestCompareIntention>
+    private sealed class TestClassistOfChildrenItecompareRegistrations : ICompareRegistrations<TestClassistOfChildrenItem, ITestCompareIntention>
     {
         public void DoRegistrations(IEqualityComparerHelperRegistration<TestClassistOfChildrenItem> registrations)
         {

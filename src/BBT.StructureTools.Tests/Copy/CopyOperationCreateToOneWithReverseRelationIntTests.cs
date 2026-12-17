@@ -42,7 +42,7 @@ public class CopyOperationCreateToOneWithReverseRelationIntTests
         this.testCandidate.Copy(
             testClassParentOriginal,
             testClassParentCopy,
-            new List<IBaseAdditionalProcessing>());
+            []);
 
         // Assert
         // Make sure original and copy of the parent object are not the same.
@@ -71,7 +71,7 @@ public class CopyOperationCreateToOneWithReverseRelationIntTests
         this.testCandidate.Copy(
             testClassParentOriginal,
             testClassParentCopy,
-            new List<IBaseAdditionalProcessing>());
+            []);
 
         // Assert
         // Make sure original and copy of the parent object are not the same.
@@ -108,19 +108,19 @@ public class CopyOperationCreateToOneWithReverseRelationIntTests
         Guid Identifier { get; }
     }
 
-    private class ParentTestClass : IParentTestClass
+    private sealed class ParentTestClass : IParentTestClass
     {
         public IChildTestClass Child { get; set; }
 
         public Guid Identifier { get; } = Guid.NewGuid();
     }
 
-    private class ChildTestClass : IChildTestClass
+    private sealed class ChildTestClass : IChildTestClass
     {
         public IParentTestClass ParentReference { get; set; }
     }
 
-    private class ChildTestClassCopyRegistrations : ICopyRegistrations<IChildTestClass>
+    private sealed class ChildTestClassCopyRegistrations : ICopyRegistrations<IChildTestClass>
     {
         // Further notice: This class is needed and it's registration via IoC container
         // is mandatory. Otherwise copying the child elements wouldn't work!
@@ -130,7 +130,7 @@ public class CopyOperationCreateToOneWithReverseRelationIntTests
         }
     }
 
-    private class TestClassCopyRegistrations : ICopyRegistrations<IParentTestClass>
+    private sealed class TestClassCopyRegistrations : ICopyRegistrations<IParentTestClass>
     {
         public void DoRegistrations(ICopyHelperRegistration<IParentTestClass> registrations)
         {

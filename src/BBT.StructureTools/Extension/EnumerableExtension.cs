@@ -19,6 +19,7 @@ internal static class EnumerableExtension
     internal static bool Only<TEntity>(this IEnumerable<TEntity> list)
     {
         list.NotNull(nameof(list));
+        list = list.ToArray();
 
         if (!list.Any())
         {

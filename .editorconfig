@@ -236,6 +236,13 @@ dotnet_diagnostic.CA2242.severity = none
 dotnet_diagnostic.CA2243.severity = none
 dotnet_diagnostic.CA5122.severity = none
 
+dotnet_diagnostic.IDE0003.severity = none
+dotnet_diagnostic.IDE0008.severity = none
+dotnet_diagnostic.IDE0058.severity = none
+dotnet_diagnostic.IDE0065.severity = none
+
+dotnet_diagnostic.SA0001.severity = none
+dotnet_diagnostic.SA1010.severity = none
 dotnet_diagnostic.SA1633.severity = none
 dotnet_diagnostic.SA1625.severity = none
 dotnet_diagnostic.SA1611.severity = none
@@ -251,4 +258,5 @@ dotnet_diagnostic.SA1652.severity = none
 dotnet_diagnostic.SA1600.severity = none
 dotnet_diagnostic.SA1124.severity = none
 dotnet_diagnostic.SA1201.severity = none
-dotnet_diagnostic.SA0001.severity = none
+dotnet_diagnostic.CS1591.severity = none
+dotnet_diagnostic.CS0419.severity = none

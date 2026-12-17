@@ -127,18 +127,18 @@ public class ComparerWithObjectAttributeTests
         result.ShouldBeTrue();
     }
 
-    private class TestClass
+    private sealed class TestClass
     {
         public TestAttribute TestAttribute1 { get; set; }
 
         public TestAttribute TestAttribute2 { get; set; }
     }
 
-    private class TestAttribute
+    private sealed class TestAttribute
     {
     }
 
-    private class TestClassCompareRegistrations : ICompareRegistrations<TestClass, ITestCompareIntention>
+    private sealed class TestClassCompareRegistrations : ICompareRegistrations<TestClass, ITestCompareIntention>
     {
         public void DoRegistrations(IEqualityComparerHelperRegistration<TestClass> registrations)
         {

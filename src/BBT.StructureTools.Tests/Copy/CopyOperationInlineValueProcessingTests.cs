@@ -33,18 +33,18 @@ public class CopyOperationInlineValueProcessingTests
         var target = new TestClass();
 
         // Act
-        this.testCandidate.Copy(source, target, new List<IBaseAdditionalProcessing>());
+        this.testCandidate.Copy(source, target, []);
 
         // Assert
         target.TestGuid.ShouldNotBe(Guid.Empty);
     }
 
-    private class TestClass
+    private sealed class TestClass
     {
         public Guid TestGuid { get; set; } = Guid.Empty;
     }
 
-    private class TestClassCopyRegistrations : ICopyRegistrations<TestClass>
+    private sealed class TestClassCopyRegistrations : ICopyRegistrations<TestClass>
     {
         public void DoRegistrations(ICopyHelperRegistration<TestClass> registrations)
         {

@@ -31,21 +31,21 @@ public class TargetTree : BaseData
     /// used to test <see cref="IConvertRegistration{TSource, TTarget}.RegisterCreateToOneHistWithCondition"/>.
     /// </summary>
     [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly", Justification = "ToDo needs refacotrings of structure tools.")]
-    public IList<TargetTreeHist> TargetHists { get; set; } = new List<TargetTreeHist>();
+    public IList<TargetTreeHist> TargetHists { get; set; } = [];
 
     /// <summary>
     /// Gets or sets data
-    /// used to test <see cref="IConvertRegistration{TSource, TTarget}.RegisterCreateToManyWithReverseRelation{TSourceValue, TTargetValue, TConcreteTargetValue, TReverseRelation, TConvertIntention}(Func{TSource, IEnumerable{TSourceValue}}, Expression{Func{TTarget, ICollection{TTargetValue}}}, ICreateConvertHelper{TSourceValue, TTargetValue, TConcreteTargetValue, TReverseRelation, TConvertIntention})"/>.
+    /// used to test <see cref="IConvertRegistration{TSource, TTarget}.RegisterCreateToManyWithReverseRelation{TSourceValue, TTargetValue, TReverseRelation, TConvertIntention}(Func{TSource, IEnumerable{TSourceValue}}, Expression{Func{TTarget, ICollection{TTargetValue}}}, ICreateConvertHelper{TSourceValue, TTargetValue, TReverseRelation, TConvertIntention})"/>.
     /// </summary>
     [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly", Justification = "ToDo needs refacotrings of structure tools.")]
-    public IList<TargetTreeLeaf> TargetLeafs { get; set; } = new List<TargetTreeLeaf>();
+    public IList<TargetTreeLeaf> TargetLeafs { get; set; } = [];
 
     /// <summary>
     /// Gets or sets data
     /// used to test <see cref="IConvertRegistration{TSource, TTarget}.RegisterMergeLevel"/>.
     /// </summary>
     [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly", Justification = "ToDo needs refacotrings of structure tools.")]
-    public Collection<TargetTreeHistLeaf> TargetHistLeafs { get; set; } = new Collection<TargetTreeHistLeaf>();
+    public Collection<TargetTreeHistLeaf> TargetHistLeafs { get; set; } = [];
 
     /// <summary>
     /// Gets or sets MasterDataName.

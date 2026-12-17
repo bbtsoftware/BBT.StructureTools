@@ -11,7 +11,6 @@ using Xunit;
 
 public class CopyOperationPostProcessingWithoutUsingParamsIntTest
 {
-
     private readonly ICopy<ITestClass> testCandidate;
 
     public CopyOperationPostProcessingWithoutUsingParamsIntTest()
@@ -35,7 +34,7 @@ public class CopyOperationPostProcessingWithoutUsingParamsIntTest
         var testClassCopy = new TestClass();
 
         // Act
-        this.testCandidate.Copy(testClassOriginal, testClassCopy, new List<IBaseAdditionalProcessing>());
+        this.testCandidate.Copy(testClassOriginal, testClassCopy, []);
 
         // Assert
         testClassCopy.TestValue.ShouldBe(234);
@@ -61,7 +60,7 @@ public class CopyOperationPostProcessingWithoutUsingParamsIntTest
     /// <summary>
     /// Implementation of <see cref="ITestClass"/>.
     /// </summary>
-    private class TestClass : ITestClass
+    private sealed class TestClass : ITestClass
     {
         /// <summary>
         /// Gets or sets a Test value.
@@ -74,7 +73,7 @@ public class CopyOperationPostProcessingWithoutUsingParamsIntTest
         public int TestValue2 { get; set; }
     }
 
-    private class TestClassCopyRegistrations : ICopyRegistrations<ITestClass>
+    private sealed class TestClassCopyRegistrations : ICopyRegistrations<ITestClass>
     {
         public void DoRegistrations(ICopyHelperRegistration<ITestClass> registrations)
         {

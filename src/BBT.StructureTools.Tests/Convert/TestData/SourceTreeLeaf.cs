@@ -23,12 +23,12 @@ public class SourceTreeLeaf
     /// <summary>
     /// Gets LeafMasterData.
     /// </summary>
-    public ICollection<MasterData> MasterDatas { get; } = new List<MasterData>();
+    public ICollection<MasterData> MasterDatas { get; } = [];
 
     /// <summary>
     /// Gets TreeHistLeaf.
     /// </summary>
-    public ICollection<SourceTreeHistLeaf> TreeHistLeafs { get; } = new List<SourceTreeHistLeaf>();
+    public ICollection<SourceTreeHistLeaf> TreeHistLeafs { get; } = [];
 
     /// <summary>
     /// Gets or sets LeafName.

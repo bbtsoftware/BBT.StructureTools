@@ -33,7 +33,7 @@ public class CopyOperationIntTests
         var target = new TestClass();
 
         // Act
-        this.testCandidate.Copy(source, target, new List<IBaseAdditionalProcessing>());
+        this.testCandidate.Copy(source, target, []);
 
         // Assert
         target.Value1.ShouldBe(42);
@@ -50,7 +50,7 @@ public class CopyOperationIntTests
         var target = new TestClass { Value2 = 35 };
 
         // Act
-        this.testCandidate.Copy(source, target, new List<IBaseAdditionalProcessing>());
+        this.testCandidate.Copy(source, target, []);
 
         // Assert
         target.Value2.ShouldBe(35);
@@ -79,14 +79,14 @@ public class CopyOperationIntTests
         target.Value2.ShouldBe(39);
     }
 
-    private class TestClass
+    private sealed class TestClass
     {
         public int Value1 { get; set; }
 
         public int Value2 { get; set; }
     }
 
-    private class TestClassCopyRegistrations : ICopyRegistrations<TestClass>
+    private sealed class TestClassCopyRegistrations : ICopyRegistrations<TestClass>
     {
         public void DoRegistrations(ICopyHelperRegistration<TestClass> registrations)
         {

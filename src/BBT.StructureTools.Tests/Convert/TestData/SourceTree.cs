@@ -27,12 +27,12 @@ public class SourceTree : BaseData
     /// <summary>
     /// Gets Leafs.
     /// </summary>
-    public ICollection<SourceTreeLeaf> Leafs { get; } = new List<SourceTreeLeaf>();
+    public ICollection<SourceTreeLeaf> Leafs { get; } = [];
 
     /// <summary>
     /// Gets TemporalLeafs.
     /// </summary>
-    public ICollection<SourceTreeHist> Hists { get; } = new List<SourceTreeHist>();
+    public ICollection<SourceTreeHist> Hists { get; } = [];
 
     /// <summary>
     /// Gets or sets the expected hist returned by reference date filter.

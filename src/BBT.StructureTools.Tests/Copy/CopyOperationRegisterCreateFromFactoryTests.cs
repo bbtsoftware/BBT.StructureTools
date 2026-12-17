@@ -33,7 +33,7 @@ public class CopyOperationRegisterCreateFromFactoryTests
         var target = new TestClass();
 
         // Act
-        this.testCandidate.Copy(source, target, new List<IBaseAdditionalProcessing>());
+        this.testCandidate.Copy(source, target, []);
 
         // Assert
         target.Value1.ShouldBe(888);
@@ -57,14 +57,14 @@ public class CopyOperationRegisterCreateFromFactoryTests
         int GetValue1();
     }
 
-    private class TestClass
+    private sealed class TestClass
     {
         public int Value1 { get; set; }
 
         public int Value2 { get; set; }
     }
 
-    private class TestFactory : ITestFactory
+    private sealed class TestFactory : ITestFactory
     {
         public int Value2 => 999;
 
@@ -74,7 +74,7 @@ public class CopyOperationRegisterCreateFromFactoryTests
         }
     }
 
-    private class TestClassCopyRegistrations : ICopyRegistrations<TestClass>
+    private sealed class TestClassCopyRegistrations : ICopyRegistrations<TestClass>
     {
         public void DoRegistrations(ICopyHelperRegistration<TestClass> registrations)
         {
