@@ -3,8 +3,8 @@
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
   </PropertyGroup>
   <ItemGroup>
-    <PackageVersion Include="BBT.Maybe" Version="3.1.1" />
-    <PackageVersion Include="BBT.StrategyPattern" Version="1.1.0" />
+    <PackageVersion Include="BBT.Maybe" Version="4.0.1" />
+    <PackageVersion Include="BBT.StrategyPattern" Version="2.0.0" />
     <PackageVersion Include="coverlet.collector" Version="10.1.1" />
     <PackageVersion Include="Microsoft.CodeAnalysis.NetAnalyzers" Version="11.0.101" />
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
