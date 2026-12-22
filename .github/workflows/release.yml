@@ -56,6 +56,13 @@ jobs:
           dotnet pack -c $BUILD_CONFIG -p:PackageVersion=$BUILD_VERSION
 
       - name: Publish NuGet
-        run: |
-          nuget push ./BBT.StructureTools/bin/Release/BBT.StructureTools.$BUILD_VERSION.nupkg -Source 'https://api.nuget.org/v3/index.json' -ApiKey ${{secrets.NUGETORG}}
-          nuget push ./BBT.StructureTools.Extensions/bin/Release/BBT.StructureTools.Extensions.$BUILD_VERSION.nupkg -Source 'https://api.nuget.org/v3/index.json' -ApiKey ${{secrets.NUGETORG}}
+        run: >
+          dotnet nuget push ./BBT.StructureTools/bin/Release/BBT.StructureTools.$BUILD_VERSION.nupkg
+          --source https://api.nuget.org/v3/index.json
+          --api-key ${{ secrets.NUGETORG }}
+          --skip-duplicate
+          
+          dotnet nuget push ./BBT.StructureTools.Extensions/bin/Release/BBT.StructureTools.Extensions.$BUILD_VERSION.nupkg
+          --source https://api.nuget.org/v3/index.json
+          --api-key ${{ secrets.NUGETORG }}
+          --skip-duplicate
